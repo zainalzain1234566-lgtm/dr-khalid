@@ -1,4 +1,4 @@
-import { ar, isAr, type Messages } from "@/lib/i18n";
+import { ar, type Messages } from "@/lib/i18n";
 import { allCases } from "@/lib/cases";
 import Reveal from "./motion/Reveal";
 import Stagger, { StaggerItem } from "./motion/Stagger";
@@ -9,7 +9,7 @@ const fill = (s: string, title: string) => s.replace("{title}", title);
 
 export default async function Cases({ t = ar }: { t?: Messages }) {
   const c = t.cases;
-  const items = await allCases(t);
+  const items = (await allCases(t)).slice(0, 6);
   return (
     <section id="cases" className="px-5 py-24 lg:px-8 lg:py-36">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-6 lg:gap-12">
@@ -18,7 +18,7 @@ export default async function Cases({ t = ar }: { t?: Messages }) {
             <Eyebrow>{c.eyebrow}</Eyebrow>
             <SectionTitle>{c.title}</SectionTitle>
           </div>
-          <a href={isAr(t) ? "/cases" : "/en#cases"} className="hidden text-base font-semibold lg:inline">
+          <a href="/cases" className="hidden text-base font-semibold lg:inline">
             {c.seeAll}
           </a>
         </Reveal>
@@ -47,7 +47,7 @@ export default async function Cases({ t = ar }: { t?: Messages }) {
             </StaggerItem>
           ))}
         </Stagger>
-        <a href={isAr(t) ? "/cases" : "/en#cases"} className="flex min-h-11 items-center self-center font-semibold lg:hidden">
+        <a href="/cases" className="flex min-h-11 items-center self-center font-semibold lg:hidden">
           {c.seeAll}
         </a>
       </div>
