@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: t.meta.description,
   keywords: ["طبيب أسنان البصرة", "زراعة الأسنان البصرة", "تقويم الأسنان البصرة", "ابتسامة المشاهير", "خالد العطار", "عيادة أسنان الجنينة"],
   alternates: { canonical: "/", languages: { ar: "/", en: "/en" } },
-  icons: { icon: "/logo.webp" },
+  icons: { icon: "/icon.webp" },
   openGraph: {
     type: "website",
     locale: "ar_IQ",

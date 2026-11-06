@@ -31,6 +31,7 @@ export async function POST(req: Request) {
       fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
         method: "POST",
         headers: { "content-type": "application/json" },
+        signal: AbortSignal.timeout(10_000),
         body: JSON.stringify({ chat_id, text: msg,
           reply_markup: {
             inline_keyboard: [[

@@ -1,0 +1,17 @@
+# Cloudflare static-asset headers (not served itself).
+# Build output is content-hashed, so it never changes under the same URL.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Site photos. "immutable" also lets /_next/image cache its resized copies in the browser.
+# Replacing a photo? Give it a new file name, or returning visitors keep the old one.
+/clinic/*
+  Cache-Control: public, max-age=31536000, immutable
+/doctors/*
+  Cache-Control: public, max-age=31536000, immutable
+/certificates/*
+  Cache-Control: public, max-age=31536000, immutable
+/logo.webp
+  Cache-Control: public, max-age=31536000, immutable
+/icon.webp
+  Cache-Control: public, max-age=31536000, immutable

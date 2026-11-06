@@ -9,6 +9,7 @@ const api = (method: string, body: object) =>
   fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/${method}`, {
     method: "POST",
     headers: { "content-type": "application/json" },
+    signal: AbortSignal.timeout(10_000),
     body: JSON.stringify(body),
   });
 
