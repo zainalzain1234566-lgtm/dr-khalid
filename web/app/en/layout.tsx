@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import MotionProvider from "@/components/motion/MotionProvider";
 import { en as t } from "@/lib/i18n";
 import { fontVars } from "@/lib/fonts";
+import { clinicJsonLd, jsonLdHtml } from "@/lib/schema";
 import { SITE_URL, themeScript } from "@/lib/site";
 import "../globals.css";
 
@@ -28,6 +29,7 @@ export default function EnLayout({ children }: LayoutProps<"/en">) {
     <html lang="en" dir="ltr" data-theme="coral" className={fontVars} suppressHydrationWarning>
       <body className="grain">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(clinicJsonLd(t, "en")) }} />
         <MotionProvider dir="ltr">{children}</MotionProvider>
       </body>
     </html>

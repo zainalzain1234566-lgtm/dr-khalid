@@ -1,0 +1,82 @@
+import type { Messages } from "@/lib/i18n";
+import { INSTAGRAM_URL, MAPS_URL, SITE_URL } from "@/lib/site";
+
+// schema.org data for search engines and AI answer engines (Google, Bing/ChatGPT, Perplexity).
+// Built from the same messages the page renders, so the two never drift apart.
+
+const PHONE = "+9647733900003";
+
+// Pin of the clinic's Google Maps listing. Re-check if the listing pin is moved.
+const GEO = { latitude: 30.5411409, longitude: 47.797249 };
+
+// Saturday to Thursday, 3 PM to 8 PM. Friday is left out until its hours are confirmed
+// (messages/*.json still mark Friday as pending).
+const OPENING_HOURS = [
+  {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+    opens: "15:00",
+    closes: "20:00",
+  },
+];
+
+const CLINIC_ID = `${SITE_URL}/#clinic`;
+
+export function clinicJsonLd(t: Messages, lang: "ar" | "en") {
+  const pageUrl = lang === "ar" ? SITE_URL : `${SITE_URL}/en`;
+  const doctors = [t.doctors.lead, ...t.doctors.team];
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Dentist",
+        "@id": CLINIC_ID,
+        name: lang === "ar" ? `${t.header.clinicName} ${t.header.clinicTagline}` : `${t.header.clinicName}, ${t.header.clinicTagline}`,
+        alternateName: ["عيادات الدكتور خالد العطار", "Dr. Khalid Al-Attar Dental Clinics"],
+        description: t.meta.description,
+        url: pageUrl,
+        logo: `${SITE_URL}/logo.webp`,
+        image: `${SITE_URL}/clinic/01.webp`,
+        telephone: PHONE,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: t.location.address,
+          addressLocality: lang === "ar" ? "البصرة" : "Basra",
+          addressRegion: lang === "ar" ? "محافظة البصرة" : "Basra Governorate",
+          addressCountry: "IQ",
+        },
+        geo: { "@type": "GeoCoordinates", ...GEO },
+        hasMap: MAPS_URL,
+        openingHoursSpecification: OPENING_HOURS,
+        areaServed: { "@type": "City", name: lang === "ar" ? "البصرة" : "Basra" },
+        medicalSpecialty: "Dentistry",
+        availableService: t.services.items.map((s) => ({
+          "@type": "MedicalProcedure",
+          name: s.t,
+          description: s.d,
+        })),
+        employee: doctors.map((d) => ({ "@id": `${SITE_URL}/#${doctorSlug(d.img)}` })),
+        sameAs: [INSTAGRAM_URL],
+      },
+      ...doctors.map((d) => ({
+        "@type": "Physician",
+        "@id": `${SITE_URL}/#${doctorSlug(d.img)}`,
+        name: d.name,
+        jobTitle: d.role,
+        medicalSpecialty: "Dentistry",
+        image: `${SITE_URL}${d.img}`,
+        worksFor: { "@id": CLINIC_ID },
+        address: { "@type": "PostalAddress", addressLocality: lang === "ar" ? "البصرة" : "Basra", addressCountry: "IQ" },
+      })),
+    ],
+  };
+}
+
+// "/doctors/v2/dr-khalid.webp" -> "dr-khalid": stable across languages.
+function doctorSlug(img: string) {
+  return img.split("/").pop()!.replace(/\.\w+$/, "");
+}
+
+// JSON for a <script type="application/ld+json">, with "<" escaped so text can't close the tag.
+export const jsonLdHtml = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
