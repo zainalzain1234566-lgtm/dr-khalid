@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import MotionProvider from "@/components/motion/MotionProvider";
 import t from "@/messages/ar.json";
 import { fontVars } from "@/lib/fonts";
-import { INSTAGRAM_URL, MAPS_URL, SITE_URL, themeScript } from "@/lib/site";
+import { clinicJsonLd, jsonLdHtml } from "@/lib/schema";
+import { SITE_URL, themeScript } from "@/lib/site";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -23,27 +24,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-// Google rich result: local dental business.
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Dentist",
-  name: "عيادات الدكتور خالد العطار لتقويم وزراعة الأسنان",
-  description: t.meta.description,
-  url: SITE_URL,
-  logo: `${SITE_URL}/logo.webp`,
-  image: `${SITE_URL}/clinic/01.webp`,
-  telephone: "+9647733900003",
-  address: { "@type": "PostalAddress", addressLocality: "البصرة", streetAddress: "الجنينة", addressCountry: "IQ" },
-  hasMap: MAPS_URL,
-  sameAs: [INSTAGRAM_URL],
-};
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ar" dir="rtl" data-theme="coral" className={fontVars} suppressHydrationWarning>
       <body className="grain">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(clinicJsonLd(t, "ar")) }} />
         <MotionProvider dir="rtl">{children}</MotionProvider>
       </body>
     </html>
