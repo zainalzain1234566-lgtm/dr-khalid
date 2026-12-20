@@ -150,7 +150,7 @@
     "openMaps": "Open in Google Maps",
     "hours": [
       { "day": "Saturday – Thursday", "time": "3:00 PM – 8:00 PM" },
-      { "day": "Friday", "time": "[to confirm]", "pending": true }
+      { "day": "Friday", "time": "Closed", "pending": false }
     ]
   },
   "footer": {

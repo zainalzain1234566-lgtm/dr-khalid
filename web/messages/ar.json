@@ -149,7 +149,7 @@
     "openMaps": "فتح في خرائط Google",
     "hours": [
       { "day": "السبت – الخميس", "time": "3:00 PM – 8:00 PM" },
-      { "day": "الجمعة", "time": "[للتأكيد]", "pending": true }
+      { "day": "الجمعة", "time": "مغلق", "pending": false }
     ]
   },
   "footer": {
