@@ -20,7 +20,7 @@ const OPENING_HOURS = [
   },
 ];
 
-const CLINIC_ID = `${SITE_URL}/#clinic`;
+export const CLINIC_ID = `${SITE_URL}/#clinic`;
 
 export function clinicJsonLd(t: Messages, lang: "ar" | "en") {
   const pageUrl = lang === "ar" ? SITE_URL : `${SITE_URL}/en`;
@@ -74,9 +74,49 @@ export function clinicJsonLd(t: Messages, lang: "ar" | "en") {
 }
 
 // "/doctors/v2/dr-khalid.webp" -> "dr-khalid": stable across languages.
+export const doctorId = (img: string) => `${SITE_URL}/#${doctorSlug(img)}`;
 function doctorSlug(img: string) {
   return img.split("/").pop()!.replace(/\.\w+$/, "");
 }
 
 // JSON for a <script type="application/ld+json">, with "<" escaped so text can't close the tag.
 export const jsonLdHtml = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
+
+type ServiceLd = {
+  url: string;
+  name: string;
+  description: string;
+  faq: { q: string; a: string }[];
+  crumbs: { name: string; url: string }[];
+};
+
+// A service page: the page, the procedure it is about, its FAQ and breadcrumbs.
+export function serviceJsonLd(s: ServiceLd) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalWebPage",
+        "@id": `${s.url}#page`,
+        url: s.url,
+        name: s.name,
+        description: s.description,
+        about: { "@id": `${s.url}#procedure` },
+      },
+      {
+        "@type": "MedicalProcedure",
+        "@id": `${s.url}#procedure`,
+        name: s.name,
+        description: s.description,
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: s.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: s.crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })),
+      },
+    ],
+  };
+}

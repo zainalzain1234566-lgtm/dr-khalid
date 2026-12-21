@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ar, isAr, type Messages } from "@/lib/i18n";
+import { servicePageByIdx } from "@/lib/services";
 import LinkPending from "./motion/LinkPending";
 import PinSteps from "./motion/PinSteps";
 import Reveal from "./motion/Reveal";
@@ -17,13 +18,18 @@ export default function Services({ t = ar }: { t?: Messages }) {
           <p className="hidden max-w-[65ch] text-[17px] leading-[1.7] text-ink-500 lg:block">{s.intro}</p>
         </Reveal>
         <Stagger className="grid grid-cols-2 gap-3 lg:grid-cols-5 lg:gap-5">
-          {s.items.map((item) => (
+          {s.items.map((item, i) => {
+            const page = servicePageByIdx(i);
+            const href = page
+              ? `${isAr(t) ? "" : "/en"}/services/${page.slug}`
+              : isAr(t) ? `/cases?t=${encodeURIComponent(item.t)}` : "/en#cases";
+            return (
             <StaggerItem
               key={item.n}
               className="bezel transition-[box-shadow,translate] duration-700 ease-fluid [--r:1.25rem] hover:-translate-y-1 lg:[--r:2rem] lg:hover:shadow-md"
             >
               <Link
-                href={isAr(t) ? `/cases?t=${encodeURIComponent(item.t)}` : "/en#cases"}
+                href={href}
                 className="bezel-core relative flex h-full flex-col gap-2.5 p-4 lg:gap-4 lg:p-6"
               >
               <span
@@ -38,7 +44,8 @@ export default function Services({ t = ar }: { t?: Messages }) {
               <LinkPending />
               </Link>
             </StaggerItem>
-          ))}
+            );
+          })}
         </Stagger>
       </div>
     </PinSteps>
