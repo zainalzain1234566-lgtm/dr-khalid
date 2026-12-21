@@ -1,0 +1,178 @@
+// One page per main service, so search engines and AI answers have a page to quote for each
+// treatment. `idx` is the service's position in messages.services.items (same in ar and en for
+// these five). `doctor` names who leads it: "lead" or an index into doctors.team.
+// Prices and exact durations are left out on purpose until the clinic confirms them.
+
+export type Faq = { q: string; a: string };
+type Copy = {
+  title: string; // <title> and H1
+  description: string; // meta description
+  intro: string;
+  forWho: string[];
+  steps: string[];
+  faq: Faq[];
+};
+export type ServicePage = {
+  slug: string;
+  idx: number;
+  doctor: "lead" | number;
+  doctorLeads: boolean; // true: "doctor in charge"; false: "under the supervision of"
+  ar: Copy;
+  en: Copy;
+};
+
+export const SERVICE_PAGES: ServicePage[] = [
+  {
+    slug: "orthodontics",
+    idx: 0,
+    doctor: 0,
+    doctorLeads: true,
+    ar: {
+      title: "تقويم الأسنان في البصرة، الجنينة",
+      description: "تقويم الأسنان الثابت لتصحيح الإطباق وترتيب الأسنان في عيادات الدكتور خالد العطار، الجنينة، البصرة. فحص وأشعة داخل العيادة وخطة علاج واضحة.",
+      intro: "تقويم الأسنان الثابت يصحح ازدحام الأسنان والفراغات بينها ومشاكل الإطباق، فيحسن شكل الابتسامة ويسهّل تنظيف الأسنان ويخفف الضغط على المفصل. نبدأ بفحص وأشعة داخل العيادة، ثم نشرح لك خطة العلاج ومدتها المتوقعة قبل أي خطوة.",
+      forWho: ["ازدحام الأسنان أو تراكبها", "الفراغات بين الأسنان", "بروز الأسنان الأمامية أو تراجعها", "مشاكل الإطباق والعضة المفتوحة أو العميقة", "الأطفال والمراهقون والبالغون"],
+      steps: ["فحص سريري وأشعة للفك والأسنان", "شرح خطة العلاج ومدتها المتوقعة", "تركيب التقويم الثابت", "مراجعات دورية لتعديل التقويم", "إزالة التقويم وتركيب المثبت للحفاظ على النتيجة"],
+      faq: [
+        { q: "كم تستغرق مدة تقويم الأسنان؟", a: "تختلف حسب الحالة، وأغلب الحالات تحتاج بين سنة وسنتين تقريباً. نحدد المدة المتوقعة لحالتك بعد الفحص والأشعة." },
+        { q: "هل التقويم مؤلم؟", a: "يشعر أغلب المرضى بضغط خفيف أو ألم بسيط لأيام قليلة بعد التركيب وبعد كل تعديل، ويزول تدريجياً." },
+        { q: "هل يناسب التقويم الكبار؟", a: "نعم، التقويم ممكن في أي عمر ما دامت اللثة والعظم بحالة جيدة." },
+      ],
+    },
+    en: {
+      title: "Orthodontics in Al-Jinaina, Basra",
+      description: "Fixed braces to correct the bite and align teeth at Dr. Khalid Al-Attar Clinics, Al-Jinaina, Basra. In-clinic X-rays and a clear treatment plan.",
+      intro: "Fixed braces correct crowding, gaps and bite problems, which improves the smile, makes teeth easier to clean and reduces strain on the jaw. We start with an exam and X-rays in the clinic, then explain your plan and its expected length before any step.",
+      forWho: ["Crowded or overlapping teeth", "Gaps between teeth", "Protruding or receding front teeth", "Open bite, deep bite and other bite problems", "Children, teens and adults"],
+      steps: ["Clinical exam and X-rays", "Treatment plan and expected length explained", "Fitting the fixed braces", "Regular adjustment visits", "Removing the braces and fitting a retainer to keep the result"],
+      faq: [
+        { q: "How long does orthodontic treatment take?", a: "It depends on the case; most take roughly one to two years. We give your expected length after the exam and X-rays." },
+        { q: "Do braces hurt?", a: "Most patients feel mild pressure or soreness for a few days after fitting and after each adjustment, which fades on its own." },
+        { q: "Can adults get braces?", a: "Yes. Braces work at any age as long as the gums and bone are healthy." },
+      ],
+    },
+  },
+  {
+    slug: "dental-implants",
+    idx: 1,
+    doctor: 1,
+    doctorLeads: true,
+    ar: {
+      title: "زراعة الأسنان في البصرة، الجنينة",
+      description: "زراعة الأسنان لتعويض سن واحد أو عدة أسنان حتى زراعة الفك الكامل، في عيادات الدكتور خالد العطار، الجنينة، البصرة، مع أشعة ثلاثية الأبعاد ومختبر داخلي.",
+      intro: "زراعة الأسنان تعوّض السن المفقود بزرعة ثابتة في عظم الفك تُركّب عليها تاج يشبه السن الطبيعي، من سن واحد إلى زراعة الفك الكامل. نخطط للزراعة بأشعة ثلاثية الأبعاد داخل العيادة، وتُصنع التيجان في مختبر العطار داخل العيادة.",
+      forWho: ["فقدان سن واحد أو أكثر", "فقدان كل أسنان الفك", "من يريد بديلاً ثابتاً عن الطقم المتحرك", "من تكون حالة العظم واللثة عنده مناسبة بعد الفحص"],
+      steps: ["فحص وأشعة ثلاثية الأبعاد لقياس العظم", "خطة علاج تحدد عدد الزرعات ومكانها", "وضع الزرعة في الفك", "فترة التحام الزرعة بالعظم", "تركيب التاج أو الجسر المصنوع في مختبر العيادة"],
+      faq: [
+        { q: "كم تستغرق زراعة الأسنان؟", a: "وضع الزرعة نفسه جلسة واحدة، وبعدها تحتاج الزرعة عادةً بضعة أشهر لتلتحم بالعظم قبل تركيب التاج النهائي. نحدد المدة لحالتك بعد الأشعة." },
+        { q: "هل الزراعة مؤلمة؟", a: "تتم تحت تخدير موضعي، وأغلب المرضى يشعرون بانزعاج بسيط لأيام قليلة بعدها يخف بالمسكنات العادية." },
+        { q: "هل تناسب الزراعة الجميع؟", a: "تعتمد على كمية العظم وصحة اللثة والحالة الصحية العامة، لذلك نحددها بعد الفحص والأشعة ثلاثية الأبعاد." },
+      ],
+    },
+    en: {
+      title: "Dental Implants in Al-Jinaina, Basra",
+      description: "Dental implants to replace one tooth, several teeth or a full arch at Dr. Khalid Al-Attar Clinics, Al-Jinaina, Basra, with 3D X-rays and an in-house lab.",
+      intro: "A dental implant replaces a missing tooth with a fixed post in the jawbone that carries a natural-looking crown, from a single tooth to a full arch. We plan implants with 3D X-rays in the clinic, and the crowns are made in the Al-Attar lab on site.",
+      forWho: ["One or more missing teeth", "A fully toothless jaw", "Anyone who wants a fixed alternative to removable dentures", "Patients whose bone and gums are suitable after the exam"],
+      steps: ["Exam and 3D X-ray to measure the bone", "Plan for the number and position of implants", "Placing the implant", "Healing time while the implant bonds with the bone", "Fitting the crown or bridge made in the clinic's lab"],
+      faq: [
+        { q: "How long do dental implants take?", a: "Placing the implant takes one visit; the implant then usually needs a few months to bond with the bone before the final crown. We give your timeline after the X-rays." },
+        { q: "Do implants hurt?", a: "The procedure is done under local anaesthetic. Most patients feel mild discomfort for a few days, eased by ordinary painkillers." },
+        { q: "Are implants right for everyone?", a: "It depends on bone volume, gum health and general health, so we decide after the exam and 3D X-ray." },
+      ],
+    },
+  },
+  {
+    slug: "zirconia-crowns",
+    idx: 5,
+    doctor: "lead",
+    doctorLeads: true,
+    ar: {
+      title: "تيجان وجسور الزركون والإيماكس في البصرة",
+      description: "تيجان وجسور الزركون وE-max تُصنع في مختبر العطار داخل العيادة، في عيادات الدكتور خالد العطار، الجنينة، البصرة.",
+      intro: "تيجان الزركون والإيماكس تغطي السن المكسور أو الضعيف أو الملوّن وتعيد له شكله وقوته بلون قريب من الأسنان الطبيعية، والجسور تعوّض السن المفقود بالاستناد على الأسنان المجاورة. نصنعها في مختبر العطار داخل العيادة، فيكون التنسيق بين الطبيب والفني مباشراً والتعديل أسرع.",
+      forWho: ["سن مكسور أو ضعيف بعد حشوة كبيرة أو حشوة جذر", "أسنان متغيرة اللون لا يفيدها التبييض", "تعويض سن مفقود بجسر ثابت", "تغطية الزرعات بتيجان"],
+      steps: ["فحص السن وتحديد نوع التاج المناسب", "تحضير السن وأخذ القياس", "تصنيع التاج في مختبر العيادة", "تجربة التاج وتعديله", "تثبيت التاج النهائي"],
+      faq: [
+        { q: "ما الفرق بين الزركون والإيماكس؟", a: "الزركون أقوى ويناسب الأسنان الخلفية والجسور، والإيماكس أكثر شفافية ويناسب الأسنان الأمامية حيث يهم المظهر. يحدد الطبيب الأنسب لكل سن." },
+        { q: "كم يستغرق تصنيع التاج؟", a: "لأن المختبر داخل العيادة يكون التصنيع أسرع من الإرسال لمختبر خارجي. نحدد المدة حسب عدد التيجان." },
+        { q: "كم يدوم تاج الزركون؟", a: "يدوم سنوات طويلة مع العناية الجيدة بالأسنان والمراجعة الدورية." },
+      ],
+    },
+    en: {
+      title: "Zirconia & E-max Crowns in Basra",
+      description: "Zirconia and E-max crowns and bridges made in the Al-Attar lab inside the clinic, at Dr. Khalid Al-Attar Clinics, Al-Jinaina, Basra.",
+      intro: "Zirconia and E-max crowns cover a broken, weak or discoloured tooth and restore its shape and strength in a natural shade, and bridges replace a missing tooth by resting on the teeth beside it. We make them in the Al-Attar lab inside the clinic, so the dentist and technician work together directly and adjustments are quicker.",
+      forWho: ["A broken or weak tooth after a large filling or root canal", "Discoloured teeth that whitening doesn't help", "Replacing a missing tooth with a fixed bridge", "Crowns on top of implants"],
+      steps: ["Examining the tooth and choosing the crown type", "Preparing the tooth and taking the impression", "Making the crown in the clinic's lab", "Trying in and adjusting the crown", "Fitting the final crown"],
+      faq: [
+        { q: "What's the difference between zirconia and E-max?", a: "Zirconia is stronger and suits back teeth and bridges; E-max is more translucent and suits front teeth where looks matter most. The dentist chooses per tooth." },
+        { q: "How long does a crown take to make?", a: "With the lab inside the clinic, it's quicker than sending it out. We give the timeline based on how many crowns you need." },
+        { q: "How long does a zirconia crown last?", a: "Many years, with good oral care and regular check-ups." },
+      ],
+    },
+  },
+  {
+    slug: "root-canal",
+    idx: 2,
+    doctor: "lead",
+    doctorLeads: false,
+    ar: {
+      title: "حشوات الجذور (علاج العصب) في البصرة، الجنينة",
+      description: "علاج العصب وحشو قنوات الجذور للحفاظ على السن الطبيعي، في عيادات الدكتور خالد العطار، الجنينة، البصرة.",
+      intro: "حشوة الجذر تعالج السن عندما يصل التسوس أو الالتهاب إلى العصب، فنزيل العصب الملتهب وننظف القنوات ونحشوها، وبهذا نحافظ على السن الطبيعي بدل قلعه. بعدها قد يحتاج السن إلى حشوة دائمة أو تاج لحمايته.",
+      forWho: ["ألم شديد أو مستمر في السن", "حساسية طويلة للحار أو البارد", "تسوس عميق وصل للعصب", "خراج أو تورم حول السن"],
+      steps: ["فحص وأشعة لتحديد حالة العصب والقنوات", "تخدير موضعي", "إزالة العصب وتنظيف القنوات وتعقيمها", "حشو القنوات وإغلاق السن", "حشوة دائمة أو تاج لحماية السن"],
+      faq: [
+        { q: "كم جلسة تحتاج حشوة الجذر؟", a: "أغلب الحالات تنتهي في جلسة أو جلستين، وبعض الحالات الملتهبة تحتاج أكثر." },
+        { q: "هل علاج العصب مؤلم؟", a: "يتم تحت تخدير موضعي، والهدف منه إزالة الألم. قد يبقى انزعاج بسيط لأيام قليلة بعد الجلسة." },
+        { q: "هل أحتاج تاجاً بعد حشوة الجذر؟", a: "الأسنان الخلفية غالباً تحتاج تاجاً لأنها تصبح أضعف بعد العلاج، ويحدد الطبيب ذلك حسب حالة السن." },
+      ],
+    },
+    en: {
+      title: "Root Canal Treatment in Al-Jinaina, Basra",
+      description: "Root canal treatment to save the natural tooth, at Dr. Khalid Al-Attar Clinics, Al-Jinaina, Basra.",
+      intro: "A root canal treats a tooth when decay or infection reaches the nerve. We remove the inflamed nerve, clean and fill the canals, and keep your natural tooth instead of extracting it. The tooth may then need a permanent filling or a crown to protect it.",
+      forWho: ["Severe or lasting toothache", "Long sensitivity to hot or cold", "Deep decay that reached the nerve", "An abscess or swelling around the tooth"],
+      steps: ["Exam and X-ray of the nerve and canals", "Local anaesthetic", "Removing the nerve, cleaning and disinfecting the canals", "Filling the canals and sealing the tooth", "A permanent filling or crown to protect the tooth"],
+      faq: [
+        { q: "How many visits does a root canal take?", a: "Most are done in one or two visits; some infected teeth need more." },
+        { q: "Is a root canal painful?", a: "It's done under local anaesthetic and is meant to relieve pain. Mild discomfort may last a few days afterwards." },
+        { q: "Do I need a crown after a root canal?", a: "Back teeth often need one because they're weaker after treatment; the dentist decides based on the tooth." },
+      ],
+    },
+  },
+  {
+    slug: "pediatric-dentistry",
+    idx: 6,
+    doctor: "lead",
+    doctorLeads: false,
+    ar: {
+      title: "طب أسنان الأطفال في البصرة، الجنينة",
+      description: "رعاية لطيفة لأسنان الأطفال ووقاية مبكرة من التسوس، في عيادات الدكتور خالد العطار، الجنينة، البصرة.",
+      intro: "نعتني بأسنان الأطفال بهدوء وصبر حتى تكون زيارة طبيب الأسنان تجربة مريحة لهم. نركز على الوقاية المبكرة وعلاج التسوس في وقته، لأن صحة الأسنان اللبنية تؤثر على نمو الأسنان الدائمة.",
+      forWho: ["الفحص الأول للطفل والمتابعة الدورية", "تسوس الأسنان اللبنية", "الوقاية بالفلورايد وسد الشقوق", "متابعة نمو الأسنان والإطباق"],
+      steps: ["تعريف الطفل بالعيادة بهدوء", "فحص الأسنان واللثة", "تنظيف ووقاية حسب الحاجة", "علاج التسوس إن وجد", "نصائح للأهل عن تنظيف الأسنان والغذاء"],
+      faq: [
+        { q: "متى أجلب طفلي لأول زيارة؟", a: "يُنصح بأول زيارة عند ظهور أول سن أو قبل عمر السنة، ثم المتابعة الدورية." },
+        { q: "هل أعالج الأسنان اللبنية وهي ستسقط؟", a: "نعم، لأن تسوسها يسبب ألماً والتهاباً وقد يؤثر على الأسنان الدائمة تحتها ومكانها." },
+        { q: "طفلي يخاف من طبيب الأسنان، ماذا أفعل؟", a: "نبدأ بزيارة هادئة نعرّفه فيها بالعيادة والأدوات قبل أي علاج، ونأخذ وقتنا معه." },
+      ],
+    },
+    en: {
+      title: "Kids Dentistry in Al-Jinaina, Basra",
+      description: "Gentle dental care and early prevention for children at Dr. Khalid Al-Attar Clinics, Al-Jinaina, Basra.",
+      intro: "We care for children's teeth calmly and patiently so that visiting the dentist feels comfortable. We focus on early prevention and treating decay in time, because healthy baby teeth help the permanent teeth come in well.",
+      forWho: ["A child's first check-up and regular follow-ups", "Decay in baby teeth", "Fluoride and fissure sealants", "Monitoring tooth and bite development"],
+      steps: ["A calm introduction to the clinic", "Checking teeth and gums", "Cleaning and prevention as needed", "Treating any decay", "Advice for parents on brushing and diet"],
+      faq: [
+        { q: "When should my child first see a dentist?", a: "When the first tooth appears or before age one, then regular check-ups." },
+        { q: "Should baby teeth be treated if they'll fall out?", a: "Yes. Decay causes pain and infection and can affect the permanent teeth underneath and their space." },
+        { q: "My child is afraid of the dentist. What can I do?", a: "We start with a calm visit to show them the clinic and tools before any treatment, and we take our time." },
+      ],
+    },
+  },
+];
+
+export const servicePageByIdx = (idx: number) => SERVICE_PAGES.find((s) => s.idx === idx);
+export const servicePageBySlug = (slug: string) => SERVICE_PAGES.find((s) => s.slug === slug);
