@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { allCases } from "@/lib/cases";
+import { doctorHref } from "@/lib/doctors";
 import { isAr, type Messages } from "@/lib/i18n";
 import { serviceJsonLd, jsonLdHtml } from "@/lib/schema";
 import { SERVICE_PAGES, type ServicePage } from "@/lib/services";
@@ -79,7 +80,7 @@ export default async function ServiceDetail({ t, page }: { t: Messages; page: Se
   return (
     <div className="themed overflow-x-clip pb-[84px] lg:pb-0">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(ld) }} />
-      <Header t={t} />
+      <Header t={t} langHref={`${ar ? "/en" : ""}/services/${page.slug}`} />
       <main>
         <nav aria-label={ar ? "مسار التنقل" : "Breadcrumb"} className="mx-auto flex max-w-[1200px] flex-wrap gap-2 px-5 py-3.5 text-sm text-ink-500 lg:px-8 lg:pt-2 lg:pb-5">
           <Link href={home}>{l.home}</Link>
@@ -89,7 +90,7 @@ export default async function ServiceDetail({ t, page }: { t: Messages; page: Se
           <span className="font-semibold text-ink-900">{service.t}</span>
         </nav>
 
-        <section data-band className="bg-brand-50 px-5 py-8 lg:px-8 lg:py-14">
+        <section id="top" data-band className="bg-brand-50 px-5 py-8 lg:px-8 lg:py-14">
           <div className="mx-auto flex max-w-[1200px] flex-col gap-4">
             <Eyebrow>{l.services}</Eyebrow>
             <h1 className="font-heading text-[28px] leading-tight font-bold text-ink-900 lg:text-[40px]">{c.title}</h1>
@@ -125,7 +126,9 @@ export default async function ServiceDetail({ t, page }: { t: Messages; page: Se
             <Image src={doctor.img} alt={doctor.name} width={72} height={72} className="size-16 rounded-full object-cover lg:size-[72px]" />
             <div className="flex flex-col gap-1">
               <span className="text-sm text-ink-500">{page.doctorLeads ? l.doctorLeads : l.doctorSupervises}</span>
-              <b className="font-heading text-lg text-ink-900">{doctor.name}</b>
+              <Link href={doctorHref(doctor.img, lang) ?? `${home === "/" ? "" : home}#doctors`} className="font-heading text-lg font-bold text-ink-900 underline-offset-4 hover:underline">
+                {doctor.name}
+              </Link>
               <span className="text-sm text-ink-700">{doctor.role}</span>
             </div>
           </div>
