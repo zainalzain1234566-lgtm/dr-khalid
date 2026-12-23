@@ -19,7 +19,7 @@ export default function Services({ t = ar }: { t?: Messages }) {
         </Reveal>
         <Stagger className="grid grid-cols-2 gap-3 lg:grid-cols-5 lg:gap-5">
           {s.items.map((item, i) => {
-            const page = servicePageByIdx(i);
+            const page = servicePageByIdx(i, isAr(t) ? "ar" : "en");
             const href = page
               ? `${isAr(t) ? "" : "/en"}/services/${page.slug}`
               : isAr(t) ? `/cases?t=${encodeURIComponent(item.t)}` : "/en#cases";

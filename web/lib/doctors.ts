@@ -80,12 +80,12 @@ export const DOCTOR_PAGES: DoctorPage[] = [
   {
     slug: "dr-ali-al-aboudi",
     img: "/doctors/v2/dr-ali.webp",
-    services: ["dental-implants"],
+    services: ["dental-implants", "tooth-extraction"],
     ar: {
-      title: "د. علي العبودي، طبيب أسنان ومسؤول قسم زراعة الأسنان في البصرة",
-      description: "د. علي العبودي، طبيب أسنان ومسؤول قسم زراعة الأسنان في عيادات الدكتور خالد العطار، الجنينة، البصرة: زراعة سن واحد حتى زراعة الفك الكامل.",
-      intro: "د. علي العبودي طبيب أسنان ومسؤول قسم زراعة الأسنان في عيادات الدكتور خالد العطار في الجنينة بالبصرة. يخطط للزراعة بأشعة ثلاثية الأبعاد داخل العيادة، من تعويض سن واحد إلى زراعة الفك الكامل، وتُصنع التيجان في مختبر العطار داخل العيادة.",
-      focus: ["زراعة سن واحد أو عدة أسنان", "زراعة الفك الكامل", "بديل ثابت عن الطقم المتحرك", "التخطيط بأشعة ثلاثية الأبعاد", "إعادة تأهيل الفم والإطباق"],
+      title: "د. علي العبودي، طبيب أسنان ومسؤول قسمي زراعة الأسنان والقلع في البصرة",
+      description: "د. علي العبودي، طبيب أسنان ومسؤول قسمي زراعة الأسنان والقلع في عيادات الدكتور خالد العطار، الجنينة، البصرة: من زراعة سن واحد حتى الفك الكامل، وقلع الأسنان.",
+      intro: "د. علي العبودي طبيب أسنان ومسؤول قسمي زراعة الأسنان والقلع في عيادات الدكتور خالد العطار في الجنينة بالبصرة. يخطط للزراعة بأشعة ثلاثية الأبعاد داخل العيادة، من تعويض سن واحد إلى زراعة الفك الكامل، وتُصنع التيجان في مختبر العطار داخل العيادة.",
+      focus: ["زراعة سن واحد أو عدة أسنان", "زراعة الفك الكامل", "بديل ثابت عن الطقم المتحرك", "التخطيط بأشعة ثلاثية الأبعاد", "إعادة تأهيل الفم والإطباق", "قلع الأسنان التالفة والأضراس"],
       faq: [
         { q: "وين يداوم د. علي العبودي؟", a: "في عيادات الدكتور خالد العطار، مجمع الأندلس الطبي مقابل جامع الگرناوي، الجنينة، البصرة. الدوام من 3 إلى 9 مساءً، والجمعة عطلة." },
         { q: "هل الزراعة عند د. علي تحتاج أشعة؟", a: "نعم، يخطط لكل زراعة بأشعة ثلاثية الأبعاد داخل العيادة حتى يقيس العظم ويحدد مكان الزرعة." },
@@ -93,10 +93,10 @@ export const DOCTOR_PAGES: DoctorPage[] = [
       ],
     },
     en: {
-      title: "Dr. Ali Al-Aboudi, Dentist and Head of Dental Implants in Basra",
-      description: "Dr. Ali Al-Aboudi, dentist and head of dental implants at Dr. Khalid Al-Attar Clinics, Al-Jinaina, Basra: single-tooth implants to full-arch.",
-      intro: "Dr. Ali Al-Aboudi is a dentist and the head of dental implants at Dr. Khalid Al-Attar Clinics in Al-Jinaina, Basra. He plans every implant with 3D X-rays in the clinic, from replacing a single tooth to a full arch, and the crowns are made in the Al-Attar lab on site.",
-      focus: ["Single and multiple tooth implants", "Full-arch implants", "A fixed alternative to removable dentures", "Planning with 3D X-rays", "Full-mouth and bite rehabilitation"],
+      title: "Dr. Ali Al-Aboudi, Dentist and Head of Dental Implants and Extractions in Basra",
+      description: "Dr. Ali Al-Aboudi, dentist and head of dental implants and extractions at Dr. Khalid Al-Attar Clinics, Al-Jinaina, Basra: single-tooth to full-arch implants, and tooth extraction.",
+      intro: "Dr. Ali Al-Aboudi is a dentist and the head of dental implants and extractions at Dr. Khalid Al-Attar Clinics in Al-Jinaina, Basra. He plans every implant with 3D X-rays in the clinic, from replacing a single tooth to a full arch, and the crowns are made in the Al-Attar lab on site.",
+      focus: ["Single and multiple tooth implants", "Full-arch implants", "A fixed alternative to removable dentures", "Planning with 3D X-rays", "Full-mouth and bite rehabilitation", "Removing damaged teeth"],
       faq: [
         { q: "Where does Dr. Ali Al-Aboudi work?", a: "At Dr. Khalid Al-Attar Clinics, Al-Andalus Medical Complex, opposite Al-Garnawi Mosque, Al-Jinaina, Basra. Open 3 to 9 PM; closed on Friday." },
         { q: "Do implants with Dr. Ali need an X-ray?", a: "Yes. He plans every implant with a 3D X-ray in the clinic to measure the bone and place the implant." },
