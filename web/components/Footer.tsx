@@ -32,9 +32,9 @@ export default function Footer({ t = ar }: { t?: Messages }) {
           </div>
           <div className="flex flex-col gap-2.5">
             <b className="font-heading text-white">{f.hoursTitle}</b>
-            <span dir="ltr" className="self-start">
-              {f.hours}
-            </span>
+            {t.location.hours.map((row) => (
+              <span key={row.day}>{row.day}: <bdi>{row.time}</bdi></span>
+            ))}
             <span>{f.area}</span>
           </div>
         </div>
@@ -54,6 +54,9 @@ export default function Footer({ t = ar }: { t?: Messages }) {
             {INSTAGRAM_HANDLE}
           </a>
         </span>
+        {t.location.hours.map((row) => (
+          <span key={row.day}>{row.day}: <bdi>{row.time}</bdi></span>
+        ))}
         <span>{f.copyrightShort}</span>
       </div>
     </footer>

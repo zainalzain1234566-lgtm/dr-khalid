@@ -80,7 +80,7 @@ export default async function ServiceDetail({ t, page }: { t: Messages; page: Se
   return (
     <div className="themed overflow-x-clip pb-[84px] lg:pb-0">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(ld) }} />
-      <Header t={t} />
+      <Header t={t} langHref={`${ar ? "/en" : ""}/services/${page.slug}`} />
       <main>
         <nav aria-label={ar ? "مسار التنقل" : "Breadcrumb"} className="mx-auto flex max-w-[1200px] flex-wrap gap-2 px-5 py-3.5 text-sm text-ink-500 lg:px-8 lg:pt-2 lg:pb-5">
           <Link href={home}>{l.home}</Link>
@@ -90,7 +90,7 @@ export default async function ServiceDetail({ t, page }: { t: Messages; page: Se
           <span className="font-semibold text-ink-900">{service.t}</span>
         </nav>
 
-        <section data-band className="bg-brand-50 px-5 py-8 lg:px-8 lg:py-14">
+        <section id="top" data-band className="bg-brand-50 px-5 py-8 lg:px-8 lg:py-14">
           <div className="mx-auto flex max-w-[1200px] flex-col gap-4">
             <Eyebrow>{l.services}</Eyebrow>
             <h1 className="font-heading text-[28px] leading-tight font-bold text-ink-900 lg:text-[40px]">{c.title}</h1>

@@ -9,10 +9,10 @@ import ThemeToggle from "./ThemeToggle";
 import TapLink from "./motion/TapLink";
 import { CtaIcon } from "./ui";
 
-function LangSwitch({ h, className = "" }: { h: Messages["header"]; className?: string }) {
+function LangSwitch({ h, langHref, className = "" }: { h: Messages["header"]; langHref?: string; className?: string }) {
   return (
     <a
-      href={h.langHref}
+      href={langHref ?? h.langHref}
       lang={h.langCode}
       dir="ltr"
       className={`flex min-h-11 items-center rounded-full border border-line font-semibold whitespace-nowrap text-ink-700 hover:text-brand-700 ${className}`}
@@ -22,7 +22,7 @@ function LangSwitch({ h, className = "" }: { h: Messages["header"]; className?: 
   );
 }
 
-export default function Header({ t = ar }: { t?: Messages }) {
+export default function Header({ t = ar, langHref }: { t?: Messages; langHref?: string }) {
   const h = t.header;
   const [open, setOpen] = useState(false);
   // Logo goes to the top of the home page, from any page (#top alone only works on home).
@@ -48,7 +48,7 @@ export default function Header({ t = ar }: { t?: Messages }) {
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <LangSwitch h={h} className="px-3.5 text-sm" />
+          <LangSwitch h={h} langHref={langHref} className="px-3.5 text-sm" />
           <TapLink
             href={whatsappHref}
             target="_blank"
@@ -69,7 +69,7 @@ export default function Header({ t = ar }: { t?: Messages }) {
         </a>
         <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle />
-          <LangSwitch h={h} className="px-2.5 text-[13px]" />
+          <LangSwitch h={h} langHref={langHref} className="px-2.5 text-[13px]" />
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
