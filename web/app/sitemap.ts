@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { DOCTOR_PAGES } from "@/lib/doctors";
 import { SERVICE_PAGES } from "@/lib/services";
 import { SITE_URL } from "@/lib/site";
 
@@ -12,6 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...SERVICE_PAGES.flatMap((s) => [
       { url: `${SITE_URL}/services/${s.slug}`, changeFrequency: "monthly" as const, priority: 0.8 },
       { url: `${SITE_URL}/en/services/${s.slug}`, changeFrequency: "monthly" as const, priority: 0.7 },
+    ]),
+    ...DOCTOR_PAGES.flatMap((d) => [
+      { url: `${SITE_URL}/doctors/${d.slug}`, changeFrequency: "monthly" as const, priority: 0.8 },
+      { url: `${SITE_URL}/en/doctors/${d.slug}`, changeFrequency: "monthly" as const, priority: 0.7 },
     ]),
   ];
 }

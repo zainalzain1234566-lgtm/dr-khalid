@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { allCases } from "@/lib/cases";
+import { doctorHref } from "@/lib/doctors";
 import { isAr, type Messages } from "@/lib/i18n";
 import { serviceJsonLd, jsonLdHtml } from "@/lib/schema";
 import { SERVICE_PAGES, type ServicePage } from "@/lib/services";
@@ -125,7 +126,9 @@ export default async function ServiceDetail({ t, page }: { t: Messages; page: Se
             <Image src={doctor.img} alt={doctor.name} width={72} height={72} className="size-16 rounded-full object-cover lg:size-[72px]" />
             <div className="flex flex-col gap-1">
               <span className="text-sm text-ink-500">{page.doctorLeads ? l.doctorLeads : l.doctorSupervises}</span>
-              <b className="font-heading text-lg text-ink-900">{doctor.name}</b>
+              <Link href={doctorHref(doctor.img, lang) ?? `${home === "/" ? "" : home}#doctors`} className="font-heading text-lg font-bold text-ink-900 underline-offset-4 hover:underline">
+                {doctor.name}
+              </Link>
               <span className="text-sm text-ink-700">{doctor.role}</span>
             </div>
           </div>

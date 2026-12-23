@@ -1,4 +1,5 @@
 import type { Messages } from "@/lib/i18n";
+import { doctorHref } from "@/lib/doctors";
 import { INSTAGRAM_URL, MAPS_URL, SITE_URL } from "@/lib/site";
 
 // schema.org data for search engines and AI answer engines (Google, Bing/ChatGPT, Perplexity).
@@ -79,6 +80,7 @@ export function clinicJsonLd(t: Messages, lang: "ar" | "en") {
         "@id": `${SITE_URL}/#${doctorSlug(d.img)}`,
         name: d.name,
         jobTitle: d.role,
+        ...(doctorHref(d.img, lang) ? { url: `${SITE_URL}${doctorHref(d.img, lang)}` } : {}),
         medicalSpecialty: "Dentistry",
         image: `${SITE_URL}${d.img}`,
         worksFor: { "@id": CLINIC_ID },
