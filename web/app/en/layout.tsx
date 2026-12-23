@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: t.meta.title,
   description: t.meta.description,
-  keywords: ["dentist Basra", "dental implants Basra", "orthodontics Basra", "Khalid Al-Attar", "dental clinic Iraq"],
+  keywords: ["dentist Basra", "dental implants Basra", "orthodontics Basra", "dental fillings Basra", "Khalid Al-Attar", "dental clinic Iraq"],
   alternates: { canonical: "/en", languages: { ar: "/", en: "/en" } },
   icons: { icon: "/icon.webp" },
   openGraph: {

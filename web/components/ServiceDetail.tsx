@@ -3,7 +3,7 @@ import Link from "next/link";
 import { allCases } from "@/lib/cases";
 import { isAr, type Messages } from "@/lib/i18n";
 import { serviceJsonLd, jsonLdHtml } from "@/lib/schema";
-import type { ServicePage } from "@/lib/services";
+import { SERVICE_PAGES, type ServicePage } from "@/lib/services";
 import { SITE_URL, whatsappHref } from "@/lib/site";
 import BeforeAfterSlider from "./BeforeAfterSlider";
 import Footer from "./Footer";
@@ -25,6 +25,7 @@ const L = {
     cases: "حالات من عيادتنا",
     allCases: "عرض كل الحالات ←",
     faq: "أسئلة شائعة",
+    related: "خدمات أخرى في العيادة",
     price: "السعر ومدة العلاج يحددها الطبيب بعد الفحص والأشعة، حسب حالة كل مريض.",
     ctaTitle: "احجز استشارة",
     ctaText: "نفحصك ونشرح لك خطة العلاج قبل أي خطوة.",
@@ -41,6 +42,7 @@ const L = {
     cases: "Cases from our clinic",
     allCases: "See all cases →",
     faq: "Common questions",
+    related: "Other treatments at the clinic",
     price: "The dentist sets the price and treatment length after the exam and X-rays, based on each patient's case.",
     ctaTitle: "Book a consultation",
     ctaText: "We examine you and explain the treatment plan before any step.",
@@ -170,6 +172,24 @@ export default async function ServiceDetail({ t, page }: { t: Messages; page: Se
                 </details>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="px-5 pb-10 lg:px-8 lg:pb-16">
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-4">
+            <h2 className="font-heading text-[22px] font-bold text-ink-900 lg:text-[28px]">{l.related}</h2>
+            <ul className="flex flex-wrap gap-3">
+              {SERVICE_PAGES.filter((p) => p.slug !== page.slug).map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`${ar ? "" : "/en"}/services/${p.slug}`}
+                    className="inline-flex rounded-full border border-line px-4 py-2 font-semibold text-ink-900 hover:bg-brand-50"
+                  >
+                    {t.services.items[p.idx].t}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
