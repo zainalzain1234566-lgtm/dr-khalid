@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import MotionProvider from "@/components/motion/MotionProvider";
 import { en as t } from "@/lib/i18n";
 import { fontVars } from "@/lib/fonts";
-import { clinicJsonLd, jsonLdHtml } from "@/lib/schema";
+import { SITE_NAME, clinicJsonLd, jsonLdHtml } from "@/lib/schema";
 import { SITE_URL, themeScript } from "@/lib/site";
 import "../globals.css";
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: t.header.clinicName,
+    siteName: SITE_NAME,
     title: t.meta.title,
     description: t.meta.description,
     images: [{ url: "/clinic/01.webp" }],

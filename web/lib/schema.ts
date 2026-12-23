@@ -22,6 +22,12 @@ const OPENING_HOURS = [
 
 export const CLINIC_ID = `${SITE_URL}/#clinic`;
 
+// The site's own name. Google uses WebSite.name (and alternateName) on the homepage for the
+// site name it shows above the link in search results. One name for the whole domain, so the
+// Arabic name is used on both language versions.
+export const SITE_NAME = "عيادات الدكتور خالد العطار لتقويم وزراعة الأسنان";
+const SITE_ALT_NAMES = ["عيادات الدكتور خالد العطار", "Dr. Khalid Al-Attar Clinics"];
+
 export function clinicJsonLd(t: Messages, lang: "ar" | "en") {
   const pageUrl = lang === "ar" ? SITE_URL : `${SITE_URL}/en`;
   const doctors = [t.doctors.lead, ...t.doctors.team];
@@ -30,10 +36,19 @@ export function clinicJsonLd(t: Messages, lang: "ar" | "en") {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
+        name: SITE_NAME,
+        alternateName: SITE_ALT_NAMES,
+        inLanguage: ["ar", "en"],
+        publisher: { "@id": CLINIC_ID },
+      },
+      {
         "@type": "Dentist",
         "@id": CLINIC_ID,
         name: lang === "ar" ? `${t.header.clinicName} ${t.header.clinicTagline}` : `${t.header.clinicName}, ${t.header.clinicTagline}`,
-        alternateName: ["عيادات الدكتور خالد العطار", "Dr. Khalid Al-Attar Dental Clinics"],
+        alternateName: ["عيادات الدكتور خالد العطار", "Dr. Khalid Al-Attar Clinics", "Dr. Khalid Al-Attar Dental Clinics"],
         description: t.meta.description,
         url: pageUrl,
         logo: `${SITE_URL}/logo.webp`,
