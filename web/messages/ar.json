@@ -148,7 +148,7 @@
     "buildingAlt": "واجهة المبنى",
     "openMaps": "فتح في خرائط Google",
     "hours": [
-      { "day": "السبت – الخميس", "time": "3:00 PM – 8:00 PM" },
+      { "day": "السبت – الخميس", "time": "3:00 PM – 9:00 PM" },
       { "day": "الجمعة", "time": "مغلق", "pending": false }
     ]
   },
@@ -158,7 +158,7 @@
     "whatsapp": "واتساب",
     "instagramTitle": "إنستغرام",
     "hoursTitle": "أوقات العمل",
-    "hours": "3:00 PM – 8:00 PM",
+    "hours": "3:00 PM – 9:00 PM",
     "area": "البصرة، الجنينة",
     "copyright": "© 2026 عيادات الدكتور خالد العطار. جميع الحقوق محفوظة.",
     "copyrightShort": "© 2026 جميع الحقوق محفوظة"

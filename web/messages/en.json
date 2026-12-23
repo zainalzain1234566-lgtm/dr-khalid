@@ -149,7 +149,7 @@
     "buildingAlt": "Building entrance",
     "openMaps": "Open in Google Maps",
     "hours": [
-      { "day": "Saturday – Thursday", "time": "3:00 PM – 8:00 PM" },
+      { "day": "Saturday – Thursday", "time": "3:00 PM – 9:00 PM" },
       { "day": "Friday", "time": "Closed", "pending": false }
     ]
   },
@@ -159,7 +159,7 @@
     "whatsapp": "WhatsApp",
     "instagramTitle": "Instagram",
     "hoursTitle": "Hours",
-    "hours": "3:00 PM – 8:00 PM",
+    "hours": "3:00 PM – 9:00 PM",
     "area": "Al-Jinaina, Basra",
     "copyright": "© 2026 Dr. Khalid Al-Attar Clinics. All rights reserved.",
     "copyrightShort": "© 2026 All rights reserved"
