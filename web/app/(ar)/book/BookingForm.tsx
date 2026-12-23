@@ -11,7 +11,7 @@ const doctors = [t.doctors.lead, ...t.doctors.team];
 const cases = ["فحص واستشارة", "ألم أسنان (طارئ)", "زراعة", "تقويم", "فينير / ابتسامة هوليود", "تبييض", "حشوة / علاج عصب", "تنظيف", "أخرى"];
 const glyphs = ["?", "!", "Z", "T", "V", "W", "F", "C", "+"];
 const OTHER = cases.length - 1;
-const periods = [["أي وقت مساءً", "3:00 PM – 8:00 PM"]];
+const periods = [["أي وقت مساءً", "3:00 PM – 9:00 PM"]];
 const slots = ["3:00 PM", "3:30 PM", "4:00 PM", "4:30 PM", "5:00 PM", "5:30 PM", "6:00 PM", "6:30 PM", "7:00 PM", "7:30 PM"];
 const stepNames = ["الطبيب", "الحالة", "الموعد", "بياناتك"];
 const wd = new Intl.DateTimeFormat("ar-IQ", { weekday: "long" });
@@ -278,7 +278,7 @@ export default function BookingForm() {
         <div className="bg-brand-50 px-5 py-[18px] font-heading text-lg font-semibold text-ink-900">ملخص الحجز</div>
         {summaryRows(false)}
         <div className="px-5 py-4 text-[13px] leading-[1.6] text-ink-500">
-          الحجز طلب مبدئي، ويُؤكَّد عبر واتساب. أوقات العمل: <span dir="ltr">3:00 PM – 8:00 PM</span>
+          الحجز طلب مبدئي، ويُؤكَّد عبر واتساب. أوقات العمل: <span dir="ltr">3:00 PM – 9:00 PM</span>
         </div>
       </aside>
 

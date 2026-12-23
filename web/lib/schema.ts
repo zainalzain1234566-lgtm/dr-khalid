@@ -9,14 +9,14 @@ const PHONE = "+9647733900003";
 // Pin of the clinic's Google Maps listing. Re-check if the listing pin is moved.
 const GEO = { latitude: 30.5411409, longitude: 47.797249 };
 
-// Saturday to Thursday, 3 PM to 8 PM. Friday is left out until its hours are confirmed
-// (messages/*.json still mark Friday as pending).
+// Saturday to Thursday, 3 PM to 9 PM. Friday is closed, so it is left out.
+// (Closed days are simply not listed in openingHoursSpecification.)
 const OPENING_HOURS = [
   {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
     opens: "15:00",
-    closes: "20:00",
+    closes: "21:00",
   },
 ];
 
