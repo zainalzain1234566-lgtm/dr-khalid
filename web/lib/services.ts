@@ -15,6 +15,7 @@ type Copy = {
 export type ServicePage = {
   slug: string;
   idx: number;
+  enIdx?: number; // when the service sits at another position in en.json (en has an extra item)
   doctor: "lead" | number;
   doctorLeads: boolean; // true: "doctor in charge"; false: "under the supervision of"
   ar: Copy;
@@ -206,7 +207,41 @@ export const SERVICE_PAGES: ServicePage[] = [
       ],
     },
   },
+  {
+    slug: "tooth-extraction",
+    idx: 9,
+    enIdx: 10,
+    doctor: 1,
+    doctorLeads: true,
+    ar: {
+      title: "قلع الأسنان في البصرة، الجنينة",
+      description: "قلع الأسنان والأضراس التالفة تحت تخدير موضعي، بعد الفحص والأشعة عند الحاجة، في عيادات الدكتور خالد العطار، الجنينة، البصرة. مسؤول القسم د. علي العبودي.",
+      intro: "نلجأ لقلع السن عندما لا يمكن إنقاذه بالحشوة أو علاج العصب، مثل التسوس الواسع أو الكسر أو بعض حالات أضراس العقل. نفحص السن ونطلب الأشعة عند الحاجة لتقييم الجذور، ونقلع تحت تخدير موضعي، ثم نشرح لك العناية بعد القلع وخيارات تعويض السن إذا احتجت.",
+      forWho: ["تسوس واسع لا يمكن علاجه بالحشوة أو علاج العصب", "سن مكسور أو متخلخل لا يمكن الحفاظ عليه بعد التقييم", "بعض حالات أضراس العقل", "قلع قبل تركيب التقويم أو الزراعة عندما يقرر الطبيب ذلك"],
+      steps: ["فحص السن والأشعة عند الحاجة لتقييم الجذور", "شرح سبب القلع والبدائل إن وجدت", "تخدير موضعي", "قلع السن", "تعليمات العناية بعد القلع وموعد متابعة عند الحاجة"],
+      faq: [
+        { q: "هل قلع السن مؤلم؟", a: "يتم تحت تخدير موضعي، وقد تشعر بالضغط دون ألم حاد. أخبر الطبيب فوراً إذا شعرت بالألم. بعده قد يحدث انزعاج أو تورم، ويحدد الطبيب مسكنات مناسبة لحالتك." },
+        { q: "شنو أسوي بعد القلع؟", a: "اضغط على الشاش المدة اللي يحددها الطبيب، ولا تتمضمض أو تبصق خلال أول 24 ساعة، وتجنب التدخين والأطعمة الساخنة. التزم بتعليمات الطبيب، وراجعه عند نزف مستمر أو ألم أو تورم يزداد أو ارتفاع الحرارة." },
+        { q: "شلون أعوّض السن بعد القلع؟", a: "حسب الحالة، يمكن تعويضه بزرعة أو جسر. يشرح لك الطبيب الخيارات بعد الفحص." },
+      ],
+    },
+    en: {
+      title: "Tooth Extraction in Al-Jinaina, Basra",
+      description: "Removing damaged teeth under local anaesthetic, after assessment and X-rays when indicated, at Dr. Khalid Al-Attar Clinics, Al-Jinaina, Basra. Led by Dr. Ali Al-Aboudi.",
+      intro: "We extract a tooth when it can't be saved with a filling or root canal, such as with extensive decay, a fracture or some wisdom teeth. We examine the tooth and take X-rays when indicated to assess the roots, use local anaesthetic, then explain aftercare and options to replace the tooth if needed.",
+      forWho: ["Extensive decay that a filling or root canal can't fix", "A broken or loose tooth that cannot be saved after assessment", "Some wisdom teeth", "Extraction before braces or implants when the dentist decides it's needed"],
+      steps: ["Examination and X-rays when indicated", "Explaining why the tooth needs to come out and any alternatives", "Local anaesthetic", "Extracting the tooth", "Aftercare instructions and a follow-up visit if needed"],
+      faq: [
+        { q: "Does a tooth extraction hurt?", a: "It's done under local anaesthetic, so you may feel pressure rather than sharp pain. Tell your dentist immediately if you feel pain. Discomfort or swelling can follow, and your dentist will advise on suitable pain relief." },
+        { q: "What should I do after an extraction?", a: "Bite on the gauze for as long as the dentist says, do not rinse or spit for the first 24 hours, avoid smoking and hot food, and follow your dentist's instructions. Contact the dentist for persistent bleeding, worsening pain or swelling, or fever." },
+        { q: "How can I replace the tooth afterwards?", a: "Depending on the case, with an implant or a bridge. The dentist explains the options after the exam." },
+      ],
+    },
+  },
 ];
 
-export const servicePageByIdx = (idx: number) => SERVICE_PAGES.find((s) => s.idx === idx);
+export const servicePageByIdx = (idx: number, lang: "ar" | "en" = "ar") =>
+  SERVICE_PAGES.find((s) => (lang === "en" ? (s.enIdx ?? s.idx) : s.idx) === idx);
+// Position of a service page's item in messages.services.items for this language.
+export const serviceItemIdx = (page: ServicePage, lang: "ar" | "en") => (lang === "en" ? (page.enIdx ?? page.idx) : page.idx);
 export const servicePageBySlug = (slug: string) => SERVICE_PAGES.find((s) => s.slug === slug);

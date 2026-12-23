@@ -4,7 +4,7 @@ import { allCases } from "@/lib/cases";
 import { doctorHref } from "@/lib/doctors";
 import { isAr, type Messages } from "@/lib/i18n";
 import { serviceJsonLd, jsonLdHtml } from "@/lib/schema";
-import { SERVICE_PAGES, type ServicePage } from "@/lib/services";
+import { SERVICE_PAGES, serviceItemIdx, type ServicePage } from "@/lib/services";
 import { SITE_URL, whatsappHref } from "@/lib/site";
 import BeforeAfterSlider from "./BeforeAfterSlider";
 import Footer from "./Footer";
@@ -57,7 +57,7 @@ export default async function ServiceDetail({ t, page }: { t: Messages; page: Se
   const lang = ar ? "ar" : "en";
   const c = page[lang];
   const l = L[lang];
-  const service = t.services.items[page.idx];
+  const service = t.services.items[serviceItemIdx(page, lang)];
   const doctor = page.doctor === "lead" ? t.doctors.lead : t.doctors.team[page.doctor];
   const home = ar ? "/" : "/en";
   const path = ar ? `/services/${page.slug}` : `/en/services/${page.slug}`;
@@ -188,7 +188,7 @@ export default async function ServiceDetail({ t, page }: { t: Messages; page: Se
                     href={`${ar ? "" : "/en"}/services/${p.slug}`}
                     className="inline-flex rounded-full border border-line px-4 py-2 font-semibold text-ink-900 hover:bg-brand-50"
                   >
-                    {t.services.items[p.idx].t}
+                    {t.services.items[serviceItemIdx(p, lang)].t}
                   </Link>
                 </li>
               ))}

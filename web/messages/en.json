@@ -56,7 +56,8 @@
       { "n": "07", "t": "Kids dentistry & prevention", "d": "Gentle care and early prevention for children's teeth." },
       { "n": "08", "t": "3D & standard dental X-ray", "d": "3D and standard imaging for more accurate diagnosis." },
       { "n": "09", "t": "Clear aligners", "d": "Near-invisible, removable clear aligners." },
-      { "n": "10", "t": "GBT teeth cleaning", "d": "Gentle, precise cleaning with AIRFLOW." }
+      { "n": "10", "t": "GBT teeth cleaning", "d": "Gentle, precise cleaning with AIRFLOW." },
+      { "n": "11", "t": "Tooth extraction", "d": "Tooth removal when indicated, after examination and appropriate imaging." }
     ]
   },
   "lab": {
@@ -110,7 +111,7 @@
       },
       {
         "name": "Dr. Ali Al-Aboudi",
-        "role": "Dentist · Head of Dental Implants",
+        "role": "Dentist · Head of Dental Implants & Extractions",
         "img": "/doctors/v2/dr-ali.webp"
       }
     ]

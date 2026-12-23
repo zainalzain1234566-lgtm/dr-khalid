@@ -1,5 +1,5 @@
 import { fileUrl, listCaseFiles } from "@/lib/storage";
-import type { Messages } from "@/lib/i18n";
+import { isAr, type Messages } from "@/lib/i18n";
 
 export type Case = { t: string; tag: string; before: string; after: string };
 
@@ -7,7 +7,10 @@ export type Case = { t: string; tag: string; before: string; after: string };
 export async function allCases(t: Messages): Promise<Case[]> {
   const files = await listCaseFiles().catch(() => []);
   const uploaded = files.flatMap((f) => {
-    const s = t.services.items[+f.idx];
+    const idx = +f.idx;
+    // R2 uploads are keyed by Arabic service index (Telegram uses ar.json).
+    // English has a clear-aligners-only card at position 8; later labels shift by one.
+    const s = t.services.items[!isAr(t) && idx >= 8 ? idx + 1 : idx];
     return s && f.published && f.before && f.after
       ? [{ t: s.t, tag: s.t, before: fileUrl(f.before), after: fileUrl(f.after) }]
       : [];
