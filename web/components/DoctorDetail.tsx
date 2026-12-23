@@ -58,7 +58,7 @@ export default function DoctorDetail({ t, page }: { t: Messages; page: DoctorPag
   const bookHref = ar ? "/book" : whatsappHref;
   const services = page.services.map(servicePageBySlug).filter((s): s is NonNullable<typeof s> => !!s);
 
-  // The page's own Physician entry carries the same @id as the one in the layout's clinic graph,
+  // The page's own Person entry carries the same @id as the one in the layout's clinic graph,
   // so search engines merge them; this one adds the page URL, what the doctor treats and the courses.
   const ld = {
     "@context": "https://schema.org",
@@ -73,14 +73,14 @@ export default function DoctorDetail({ t, page }: { t: Messages; page: DoctorPag
         mainEntity: { "@id": doctorId(page.img) },
       },
       {
-        "@type": "Physician",
+        "@type": "Person",
         "@id": doctorId(page.img),
         name: doctor.name,
+        alternateName: [page.fullNames.ar, page.fullNames.en],
         jobTitle: doctor.role,
         description: c.intro,
         url: `${SITE_URL}${path}`,
         image: `${SITE_URL}${page.img}`,
-        medicalSpecialty: "Dentistry",
         knowsAbout: c.focus,
         worksFor: { "@id": CLINIC_ID },
         address: {
@@ -89,11 +89,11 @@ export default function DoctorDetail({ t, page }: { t: Messages; page: DoctorPag
           addressLocality: ar ? "البصرة" : "Basra",
           addressCountry: "IQ",
         },
-        hasCredential: certs.map((x) => ({
+        hasCredential: certs.filter((x) => /دورة|تدريب|إجازة/.test(x.title)).map((x) => ({
           "@type": "EducationalOccupationalCredential",
           name: x.title,
+          credentialCategory: x.title.includes("إجازة") ? "Professional licence" : "Continuing education",
           recognizedBy: { "@type": "Organization", name: x.issuer },
-          ...(x.year ? { dateCreated: x.year } : {}),
         })),
       },
       {
@@ -114,7 +114,7 @@ export default function DoctorDetail({ t, page }: { t: Messages; page: DoctorPag
   return (
     <div className="themed overflow-x-clip pb-[84px] lg:pb-0">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(ld) }} />
-      <Header t={t} />
+      <Header t={t} langHref={`${ar ? "/en" : ""}/doctors/${page.slug}`} />
       <main>
         <nav aria-label={ar ? "مسار التنقل" : "Breadcrumb"} className="mx-auto flex max-w-[1200px] flex-wrap gap-2 px-5 py-3.5 text-sm text-ink-500 lg:px-8 lg:pt-2 lg:pb-5">
           <Link href={home}>{l.home}</Link>
