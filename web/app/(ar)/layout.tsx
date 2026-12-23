@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: t.meta.title,
   description: t.meta.description,
-  keywords: ["طبيب أسنان البصرة", "زراعة الأسنان البصرة", "تقويم الأسنان البصرة", "ابتسامة المشاهير", "خالد العطار", "عيادة أسنان الجنينة"],
+  keywords: ["طبيب أسنان البصرة", "زراعة الأسنان البصرة", "تقويم الأسنان البصرة", "حشوة الأسنان البصرة", "حشوة ضوئية البصرة", "ابتسامة المشاهير", "خالد العطار", "عيادة أسنان الجنينة"],
   alternates: { canonical: "/", languages: { ar: "/", en: "/en" } },
   icons: { icon: "/icon.webp" },
   openGraph: {
