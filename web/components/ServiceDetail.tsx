@@ -90,7 +90,7 @@ export default async function ServiceDetail({ t, page }: { t: Messages; page: Se
           <span className="font-semibold text-ink-900">{service.t}</span>
         </nav>
 
-        <section data-band className="bg-brand-50 px-5 py-8 lg:px-8 lg:py-14">
+        <section id="top" data-band className="bg-brand-50 px-5 py-8 lg:px-8 lg:py-14">
           <div className="mx-auto flex max-w-[1200px] flex-col gap-4">
             <Eyebrow>{l.services}</Eyebrow>
             <h1 className="font-heading text-[28px] leading-tight font-bold text-ink-900 lg:text-[40px]">{c.title}</h1>

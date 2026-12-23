@@ -124,7 +124,7 @@ export default function DoctorDetail({ t, page }: { t: Messages; page: DoctorPag
           <span className="font-semibold text-ink-900">{doctor.name}</span>
         </nav>
 
-        <section data-band className="bg-brand-50 px-5 py-8 lg:px-8 lg:py-14">
+        <section id="top" data-band className="bg-brand-50 px-5 py-8 lg:px-8 lg:py-14">
           <div className="mx-auto flex max-w-[1200px] flex-col items-start gap-6 lg:flex-row lg:items-center lg:gap-12">
             <Image
               src={page.img}
