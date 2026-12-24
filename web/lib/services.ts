@@ -12,12 +12,16 @@ type Copy = {
   steps: string[];
   faq: Faq[];
 };
+// Single photos that are not a before/after pair, e.g. a treatment still in progress.
+type Photo = { src: string; w: number; h: number; ar: string; en: string };
 export type ServicePage = {
   slug: string;
   idx: number;
   enIdx?: number; // when the service sits at another position in en.json (en has an extra item)
   doctor: "lead" | number;
   doctorLeads: boolean; // true: "doctor in charge"; false: "under the supervision of"
+  caseIdx?: number; // services.items position its cases are tagged with, when it isn't `idx` (same in ar and en)
+  photos?: Photo[];
   ar: Copy;
   en: Copy;
 };
@@ -26,6 +30,10 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "orthodontics",
     idx: 0,
+    photos: [
+      { src: "/services/marpe-fitted.webp", w: 1334, h: 860, ar: "توسيع الفك العلوي بجهاز MARPE: أثناء تركيب الجهاز.", en: "Upper jaw expansion with a MARPE device: while the device is being fitted." },
+      { src: "/services/marpe-one-month.webp", w: 1334, h: 860, ar: "الحالة نفسها بعد شهر من التوسيع. العلاج مستمر وهذه ليست النتيجة النهائية.", en: "The same case after one month of expansion. Treatment is ongoing; this is not the final result." },
+    ],
     doctor: 0,
     doctorLeads: true,
     ar: {
@@ -38,6 +46,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         { q: "كم تستغرق مدة تقويم الأسنان؟", a: "تختلف حسب الحالة، وأغلب الحالات تحتاج بين سنة وسنتين تقريباً. نحدد المدة المتوقعة لحالتك بعد الفحص والأشعة." },
         { q: "هل التقويم مؤلم؟", a: "يشعر أغلب المرضى بضغط خفيف أو ألم بسيط لأيام قليلة بعد التركيب وبعد كل تعديل، ويزول تدريجياً." },
         { q: "هل يناسب التقويم الكبار؟", a: "نعم، التقويم ممكن في أي عمر ما دامت اللثة والعظم بحالة جيدة." },
+        { q: "ما الفرق بين التقويم العادي وتقويم Damon Ultima؟", a: "كلاهما تقويم ثابت. في Damon Ultima يثبت السلك داخل الحاصرة نفسها من دون الربلات المطاطية التي تتبدل في مراجعات التقويم العادي. التقويم العادي يبقى خياراً جيداً لكثير من الحالات، والطبيب يحدد الأنسب لك بعد الفحص والأشعة." },
+        { q: "ما هو توسيع الفك العلوي بجهاز MARPE؟", a: "جهاز يثبت على سقف الفم بمساعدة براغٍ صغيرة مؤقتة، ويوسع الفك العلوي الضيق تدريجياً للمساعدة في تحسين الإطباق ضمن خطة التقويم. لا يناسب كل الحالات، ويقرر طبيب التقويم ذلك بعد الفحص والأشعة." },
       ],
     },
     en: {
@@ -50,6 +60,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         { q: "How long does orthodontic treatment take?", a: "It depends on the case; most take roughly one to two years. We give your expected length after the exam and X-rays." },
         { q: "Do braces hurt?", a: "Most patients feel mild pressure or soreness for a few days after fitting and after each adjustment, which fades on its own." },
         { q: "Can adults get braces?", a: "Yes. Braces work at any age as long as the gums and bone are healthy." },
+        { q: "What's the difference between regular braces and Damon Ultima?", a: "Both are fixed braces. With Damon Ultima the wire is held inside the bracket itself, without the elastic ties that are changed at regular braces visits. Regular braces remain a good choice for many cases; the dentist recommends the right one after the exam and X-rays." },
+        { q: "What is upper jaw expansion with MARPE?", a: "A device fixed to the roof of the mouth with the help of small temporary screws. It gradually widens a narrow upper jaw to help improve the bite as part of the orthodontic plan. It isn't right for every case; the orthodontic dentist decides after the exam and X-rays." },
       ],
     },
   },
@@ -68,6 +80,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         { q: "كم تستغرق زراعة الأسنان؟", a: "وضع الزرعة نفسه جلسة واحدة، وبعدها تحتاج الزرعة عادةً بضعة أشهر لتلتحم بالعظم قبل تركيب التاج النهائي. نحدد المدة لحالتك بعد الأشعة." },
         { q: "هل الزراعة مؤلمة؟", a: "تتم تحت تخدير موضعي، وأغلب المرضى يشعرون بانزعاج بسيط لأيام قليلة بعدها يخف بالمسكنات العادية." },
         { q: "هل تناسب الزراعة الجميع؟", a: "تعتمد على كمية العظم وصحة اللثة والحالة الصحية العامة، لذلك نحددها بعد الفحص والأشعة ثلاثية الأبعاد." },
+        { q: "هل يمكن قلع السن وزراعته في الجلسة نفسها؟", a: "في الحالات المناسبة يمكن وضع الزرعة مباشرة بعد القلع، وهذا قد يقلل مدة العلاج ويساعد في الحفاظ على العظم وشكل اللثة. القرار يعتمد على الفحص والأشعة وحالة العظم، لأن الزراعة الفورية لا تناسب كل الحالات." },
+        { q: "كيف أنظف أسناني بعد الزراعة؟", a: "نظف حول الزرعة بلطف كل يوم، لأن النظافة اليومية تحافظ على الزرعة واللثة المحيطة بها. في فترة التعافي الأولى التزم بتعليمات الطبيب، فهو يحدد لك متى تبدأ التفريش في مكان الزراعة وكيف." },
       ],
     },
     en: {
@@ -80,6 +94,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         { q: "How long do dental implants take?", a: "Placing the implant takes one visit; the implant then usually needs a few months to bond with the bone before the final crown. We give your timeline after the X-rays." },
         { q: "Do implants hurt?", a: "The procedure is done under local anaesthetic. Most patients feel mild discomfort for a few days, eased by ordinary painkillers." },
         { q: "Are implants right for everyone?", a: "It depends on bone volume, gum health and general health, so we decide after the exam and 3D X-ray." },
+        { q: "Can a tooth be extracted and replaced with an implant in the same visit?", a: "In suitable cases the implant can be placed right after the extraction, which may shorten treatment and help preserve the bone and gum shape. It depends on the exam, X-rays and bone condition; immediate implants aren't right for every case." },
+        { q: "How do I clean my teeth after an implant?", a: "Clean gently around the implant every day, because daily cleaning protects the implant and the gum around it. During early healing follow the dentist's instructions, including when and how to start brushing the implant area." },
       ],
     },
   },
@@ -120,6 +136,10 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "zirconia-crowns",
     idx: 5,
+    caseIdx: 4,
+    photos: [
+      { src: "/services/smile-result.webp", w: 1548, h: 690, ar: "ابتسامة بتفاصيل طبيعية من عيادتنا.", en: "A natural-looking smile from our clinic." },
+    ],
     doctor: "lead",
     doctorLeads: true,
     ar: {
@@ -223,6 +243,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         { q: "هل قلع السن مؤلم؟", a: "يتم تحت تخدير موضعي، وقد تشعر بالضغط دون ألم حاد. أخبر الطبيب فوراً إذا شعرت بالألم. بعده قد يحدث انزعاج أو تورم، ويحدد الطبيب مسكنات مناسبة لحالتك." },
         { q: "شنو أسوي بعد القلع؟", a: "اضغط على الشاش المدة اللي يحددها الطبيب، ولا تتمضمض أو تبصق خلال أول 24 ساعة، وتجنب التدخين والأطعمة الساخنة. التزم بتعليمات الطبيب، وراجعه عند نزف مستمر أو ألم أو تورم يزداد أو ارتفاع الحرارة." },
         { q: "شلون أعوّض السن بعد القلع؟", a: "حسب الحالة، يمكن تعويضه بزرعة أو جسر. يشرح لك الطبيب الخيارات بعد الفحص." },
+        { q: "هل يمكن زراعة السن مباشرة بعد القلع؟", a: "في الحالات المناسبة نعم، بالجلسة نفسها. يقرر الطبيب ذلك بعد الفحص والأشعة حسب حالة العظم، لأن الزراعة الفورية لا تناسب كل الحالات." },
       ],
     },
     en: {
@@ -235,6 +256,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         { q: "Does a tooth extraction hurt?", a: "It's done under local anaesthetic, so you may feel pressure rather than sharp pain. Tell your dentist immediately if you feel pain. Discomfort or swelling can follow, and your dentist will advise on suitable pain relief." },
         { q: "What should I do after an extraction?", a: "Bite on the gauze for as long as the dentist says, do not rinse or spit for the first 24 hours, avoid smoking and hot food, and follow your dentist's instructions. Contact the dentist for persistent bleeding, worsening pain or swelling, or fever." },
         { q: "How can I replace the tooth afterwards?", a: "Depending on the case, with an implant or a bridge. The dentist explains the options after the exam." },
+        { q: "Can I get an implant right after the extraction?", a: "In suitable cases, yes, in the same visit. The dentist decides after the exam and X-rays based on the bone, because immediate implants aren't right for every case." },
       ],
     },
   },

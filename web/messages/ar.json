@@ -87,6 +87,60 @@
         "before": "/cases/full-jaw-implant/before.webp",
         "after": "/cases/full-jaw-implant/after.webp"
       },
+      {
+        "t": "علاج تسوس الأسنان الأمامية",
+        "tag": "الحشوات التجميلية",
+        "before": "/cases/filling-front-decay/before.webp",
+        "after": "/cases/filling-front-decay/after.webp"
+      },
+      {
+        "t": "غلق فراغات الأسنان الأمامية",
+        "tag": "الحشوات التجميلية",
+        "before": "/cases/filling-gaps/before.webp",
+        "after": "/cases/filling-gaps/after.webp"
+      },
+      {
+        "t": "ترميم أسنان أمامية مكسورة",
+        "tag": "الحشوات التجميلية",
+        "before": "/cases/filling-broken-front/before.webp",
+        "after": "/cases/filling-broken-front/after.webp"
+      },
+      {
+        "t": "حشوة ضرس متسوس",
+        "tag": "الحشوات التجميلية",
+        "before": "/cases/filling-molar/before.webp",
+        "after": "/cases/filling-molar/after.webp"
+      },
+      {
+        "t": "حشوات أسنان خلفية",
+        "tag": "الحشوات التجميلية",
+        "before": "/cases/filling-back-teeth/before.webp",
+        "after": "/cases/filling-back-teeth/after.webp"
+      },
+      {
+        "t": "تغليف الأسنان بالإيماكس",
+        "tag": "تغليفات الأسنان والابتسامات",
+        "before": "/cases/emax-crowns/before.webp",
+        "after": "/cases/emax-crowns/after.webp"
+      },
+      {
+        "t": "إيماكس وغلق الفراغات",
+        "tag": "تغليفات الأسنان والابتسامات",
+        "before": "/cases/emax-gaps/before.webp",
+        "after": "/cases/emax-gaps/after.webp"
+      },
+      {
+        "t": "ابتسامة المشاهير",
+        "tag": "تغليفات الأسنان والابتسامات",
+        "before": "/cases/smile-makeover/before.webp",
+        "after": "/cases/smile-makeover/after.webp"
+      },
+      {
+        "t": "تنظيف الأسنان بتقنية GBT",
+        "tag": "تنظيف الأسنان بتقنية GBT",
+        "before": "/cases/gbt-cleaning/before.webp",
+        "after": "/cases/gbt-cleaning/after.webp"
+      },
       { "t": "ابتسامة المشاهير", "tag": "E-MAX", "before": null, "after": null },
       { "t": "التقويم الشفاف", "tag": "تقويم الأسنان", "before": null, "after": null }
     ]

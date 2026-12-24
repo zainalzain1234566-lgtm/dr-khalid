@@ -88,6 +88,60 @@
         "before": "/cases/full-jaw-implant/before.webp",
         "after": "/cases/full-jaw-implant/after.webp"
       },
+      {
+        "t": "Front teeth decay treated",
+        "tag": "Cosmetic fillings",
+        "before": "/cases/filling-front-decay/before.webp",
+        "after": "/cases/filling-front-decay/after.webp"
+      },
+      {
+        "t": "Closing gaps between front teeth",
+        "tag": "Cosmetic fillings",
+        "before": "/cases/filling-gaps/before.webp",
+        "after": "/cases/filling-gaps/after.webp"
+      },
+      {
+        "t": "Broken front teeth restored",
+        "tag": "Cosmetic fillings",
+        "before": "/cases/filling-broken-front/before.webp",
+        "after": "/cases/filling-broken-front/after.webp"
+      },
+      {
+        "t": "Decayed molar filled",
+        "tag": "Cosmetic fillings",
+        "before": "/cases/filling-molar/before.webp",
+        "after": "/cases/filling-molar/after.webp"
+      },
+      {
+        "t": "Back teeth fillings",
+        "tag": "Cosmetic fillings",
+        "before": "/cases/filling-back-teeth/before.webp",
+        "after": "/cases/filling-back-teeth/after.webp"
+      },
+      {
+        "t": "E-max crowns",
+        "tag": "Veneers & smile design",
+        "before": "/cases/emax-crowns/before.webp",
+        "after": "/cases/emax-crowns/after.webp"
+      },
+      {
+        "t": "E-max with gaps closed",
+        "tag": "Veneers & smile design",
+        "before": "/cases/emax-gaps/before.webp",
+        "after": "/cases/emax-gaps/after.webp"
+      },
+      {
+        "t": "Smile makeover",
+        "tag": "Veneers & smile design",
+        "before": "/cases/smile-makeover/before.webp",
+        "after": "/cases/smile-makeover/after.webp"
+      },
+      {
+        "t": "GBT teeth cleaning",
+        "tag": "GBT teeth cleaning",
+        "before": "/cases/gbt-cleaning/before.webp",
+        "after": "/cases/gbt-cleaning/after.webp"
+      },
       { "t": "Smile makeover", "tag": "E-MAX", "before": null, "after": null },
       { "t": "Clear aligners", "tag": "Orthodontics", "before": null, "after": null }
     ]
