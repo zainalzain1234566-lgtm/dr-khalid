@@ -1,8 +1,9 @@
 import { fileUrl, listCaseFiles } from "@/lib/storage";
 import { isAr, type Messages } from "@/lib/i18n";
 
-export type Case = { t: string; tag: string; before: string; after: string };
+export type Case = { t: string; tag: string; before: string; after: string; wide?: boolean };
 
+// `wide`: static photos are landscape crops, so service pages show them in a landscape frame.
 // New and legacy uploads precede static cases. New pairs need their publication marker.
 export async function allCases(t: Messages): Promise<Case[]> {
   const files = await listCaseFiles().catch(() => []);
@@ -15,6 +16,6 @@ export async function allCases(t: Messages): Promise<Case[]> {
       ? [{ t: s.t, tag: s.t, before: fileUrl(f.before), after: fileUrl(f.after) }]
       : [];
   });
-  const fixed = t.cases.items.flatMap((i) => (i.before && i.after ? [{ ...i, before: i.before, after: i.after }] : []));
+  const fixed = t.cases.items.flatMap((i) => (i.before && i.after ? [{ ...i, before: i.before, after: i.after, wide: true }] : []));
   return [...uploaded, ...fixed];
 }

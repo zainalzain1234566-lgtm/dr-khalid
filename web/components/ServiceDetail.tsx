@@ -24,6 +24,7 @@ const L = {
     doctorLeads: "الطبيب المسؤول",
     doctorSupervises: "بإشراف",
     cases: "حالات من عيادتنا",
+    photos: "صور من عيادتنا",
     allCases: "عرض كل الحالات ←",
     faq: "أسئلة شائعة",
     related: "خدمات أخرى في العيادة",
@@ -41,6 +42,7 @@ const L = {
     doctorLeads: "Doctor in charge",
     doctorSupervises: "Supervised by",
     cases: "Cases from our clinic",
+    photos: "Photos from our clinic",
     allCases: "See all cases →",
     faq: "Common questions",
     related: "Other treatments at the clinic",
@@ -61,8 +63,9 @@ export default async function ServiceDetail({ t, page }: { t: Messages; page: Se
   const doctor = page.doctor === "lead" ? t.doctors.lead : t.doctors.team[page.doctor];
   const home = ar ? "/" : "/en";
   const path = ar ? `/services/${page.slug}` : `/en/services/${page.slug}`;
-  const cases = (await allCases(t)).filter((x) => x.tag === service.t).slice(0, 3);
-  const casesHref = ar ? `/cases?t=${encodeURIComponent(service.t)}` : "/en#cases";
+  const caseTag = page.caseIdx == null ? service.t : t.services.items[page.caseIdx].t;
+  const cases = (await allCases(t)).filter((x) => x.tag === caseTag).slice(0, 3);
+  const casesHref = ar ? `/cases?t=${encodeURIComponent(caseTag)}` : "/en#cases";
   const bookHref = ar ? "/book" : whatsappHref;
 
   const ld = serviceJsonLd({
@@ -155,9 +158,26 @@ export default async function ServiceDetail({ t, page }: { t: Messages; page: Se
                         afterLabel={t.cases.after}
                         beforeAlt={fill(t.cases.beforeAlt, item.t)}
                         afterAlt={fill(t.cases.afterAlt, item.t)}
+                        aspect={item.wide ? "aspect-[3/2]" : undefined}
                       />
                     </div>
                   </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {page.photos && (
+          <section className="px-5 pb-10 lg:px-8 lg:pb-16">
+            <div className="mx-auto flex max-w-[1200px] flex-col gap-6">
+              <h2 className="font-heading text-[22px] font-bold text-ink-900 lg:text-[28px]">{l.photos}</h2>
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                {page.photos.map((p) => (
+                  <figure key={p.src} className="flex flex-col gap-3">
+                    <Image src={p.src} alt={p[lang]} width={p.w} height={p.h} sizes="(min-width: 1024px) 588px, 100vw" className="h-auto w-full rounded-[16px]" />
+                    <figcaption className="text-sm leading-relaxed text-ink-700">{p[lang]}</figcaption>
+                  </figure>
                 ))}
               </div>
             </div>
