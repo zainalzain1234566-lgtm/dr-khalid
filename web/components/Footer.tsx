@@ -1,11 +1,12 @@
 import Image from "next/image";
-import { ar, type Messages } from "@/lib/i18n";
+import { ar, isAr, type Messages } from "@/lib/i18n";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, PHONE_DISPLAY, phoneHref, whatsappHref } from "@/lib/site";
 
 const link = "text-deep-muted hover:text-white";
 
 export default function Footer({ t = ar }: { t?: Messages }) {
   const f = t.footer;
+  const privacy = isAr(t) ? "/privacy" : "/en/privacy";
   return (
     <footer className="bg-deep px-5 py-12 text-sm text-deep-muted lg:px-8 lg:pt-[72px] lg:pb-8 lg:text-base">
       {/* Desktop */}
@@ -38,7 +39,10 @@ export default function Footer({ t = ar }: { t?: Messages }) {
             <span>{f.area}</span>
           </div>
         </div>
-        <div className="border-t border-white/12 pt-6 text-sm">{f.copyright}</div>
+        <div className="flex justify-between border-t border-white/12 pt-6 text-sm">
+          <span>{f.copyright}</span>
+          <a href={privacy} className={link}>{f.privacy}</a>
+        </div>
       </div>
 
       {/* Mobile */}
@@ -57,6 +61,7 @@ export default function Footer({ t = ar }: { t?: Messages }) {
         {t.location.hours.map((row) => (
           <span key={row.day}>{row.day}: <bdi>{row.time}</bdi></span>
         ))}
+        <a href={privacy} className={`self-start ${link}`}>{f.privacy}</a>
         <span>{f.copyrightShort}</span>
       </div>
     </footer>

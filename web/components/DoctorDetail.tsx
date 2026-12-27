@@ -83,12 +83,6 @@ export default function DoctorDetail({ t, page }: { t: Messages; page: DoctorPag
         image: `${SITE_URL}${page.img}`,
         knowsAbout: c.focus,
         worksFor: { "@id": CLINIC_ID },
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: t.location.address,
-          addressLocality: ar ? "البصرة" : "Basra",
-          addressCountry: "IQ",
-        },
         hasCredential: certs.filter((x) => /دورة|تدريب|إجازة/.test(x.title)).map((x) => ({
           "@type": "EducationalOccupationalCredential",
           name: x.title,
@@ -104,7 +98,7 @@ export default function DoctorDetail({ t, page }: { t: Messages; page: DoctorPag
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: l.home, item: `${SITE_URL}${home}` },
-          { "@type": "ListItem", position: 2, name: l.doctors, item: `${SITE_URL}${base}/#doctors` },
+          { "@type": "ListItem", position: 2, name: l.doctors, item: `${SITE_URL}${home}#doctors` },
           { "@type": "ListItem", position: 3, name: doctor.name, item: `${SITE_URL}${path}` },
         ],
       },
@@ -119,7 +113,7 @@ export default function DoctorDetail({ t, page }: { t: Messages; page: DoctorPag
         <nav aria-label={ar ? "مسار التنقل" : "Breadcrumb"} className="mx-auto flex max-w-[1200px] flex-wrap gap-2 px-5 py-3.5 text-sm text-ink-500 lg:px-8 lg:pt-2 lg:pb-5">
           <Link href={home}>{l.home}</Link>
           <span>{ar ? "←" : "→"}</span>
-          <a href={`${base}/#doctors`}>{l.doctors}</a>
+          <a href={`${home}#doctors`}>{l.doctors}</a>
           <span>{ar ? "←" : "→"}</span>
           <span className="font-semibold text-ink-900">{doctor.name}</span>
         </nav>
@@ -132,7 +126,8 @@ export default function DoctorDetail({ t, page }: { t: Messages; page: DoctorPag
               width={960}
               height={1400}
               sizes="(min-width: 1024px) 280px, 200px"
-              priority
+              loading="eager"
+              fetchPriority="high"
               className="h-[280px] w-[200px] rounded-lg bg-brand-100 object-cover object-top lg:h-[380px] lg:w-[280px]"
             />
             <div className="flex flex-col gap-4">

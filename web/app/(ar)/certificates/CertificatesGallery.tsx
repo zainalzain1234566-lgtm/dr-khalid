@@ -6,6 +6,7 @@ import { Fragment, useRef, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MOTION_OK, gsap, useGSAP } from "@/components/motion/gsap";
 import type { Certificate } from "@/lib/certificates";
+import { useUrlParam } from "@/lib/useUrlParam";
 
 type Doctor = { slug: string; name: string; role: string; img: string; certs: Certificate[] };
 
@@ -20,8 +21,10 @@ function Chevron({ flip }: { flip?: boolean }) {
   );
 }
 
-export default function CertificatesGallery({ doctors, initial }: { doctors: Doctor[]; initial: string }) {
-  const [slug, setSlug] = useState(initial);
+export default function CertificatesGallery({ doctors }: { doctors: Doctor[] }) {
+  const linked = useUrlParam("d");
+  const [picked, setSlug] = useState<string | null>(null);
+  const slug = picked ?? (doctors.find((d) => d.slug === linked) ?? doctors[0]).slug;
   const [open, setOpen] = useState(-1);
   const root = useRef<HTMLDivElement>(null);
   const grid = useRef<HTMLDivElement>(null);

@@ -1,6 +1,7 @@
 import { ar, type Messages } from "@/lib/i18n";
 import { approvedReviews } from "@/lib/reviews";
 import CountUp from "./motion/CountUp";
+import { GOOGLE_REVIEW_URL } from "@/lib/site";
 import Reveal from "./motion/Reveal";
 import Stagger, { StaggerItem } from "./motion/Stagger";
 import TapLink from "./motion/TapLink";
@@ -15,6 +16,9 @@ function Actions({ r, className }: { r: Messages["reviews"]; className: string }
       </TapLink>
       <TapLink href="/reviews" className={`${base} bg-surface text-brand-700 ring-1 ring-brand-500/25`}>
         {r.seeAll}
+      </TapLink>
+      <TapLink href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener" className={`${base} col-span-2 bg-surface text-brand-700 ring-1 ring-brand-500/25`}>
+        {r.google}
       </TapLink>
     </div>
   );
@@ -36,7 +40,7 @@ export default async function Reviews({ t = ar }: { t?: Messages }) {
           </div>
           <Stars label={r.starsLabel} className="hidden self-start text-[22px] tracking-[2px] lg:block" />
           <span className="hidden text-sm text-ink-500 lg:block">{count}</span>
-          <Actions r={r} className="mt-3 hidden gap-3 lg:flex" />
+          <Actions r={r} className="mt-3 hidden flex-wrap gap-3 lg:flex" />
           {/* Mobile summary */}
           <div className="flex items-center gap-3.5 lg:hidden">
             <b dir="ltr" className="font-heading text-[44px] font-bold text-ink-900">

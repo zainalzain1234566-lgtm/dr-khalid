@@ -13,6 +13,7 @@ interface R2ObjectBody extends R2Object {
 }
 interface R2Bucket {
   list(options: { prefix: string; cursor?: string }): Promise<{ objects: R2Object[]; truncated: boolean; cursor?: string }>;
+  head(key: string): Promise<R2Object | null>;
   get(key: string): Promise<R2ObjectBody | null>;
   put(key: string, value: string | ArrayBuffer, options?: { httpMetadata?: { contentType?: string }; onlyIf?: Headers }): Promise<R2Object | null>;
   delete(keys: string | string[]): Promise<void>;

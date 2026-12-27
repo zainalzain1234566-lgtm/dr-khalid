@@ -76,11 +76,35 @@ html {
   }
 }
 
-/* Hero intro starts hidden; HeroIntro's GSAP timeline reveals it. */
+/* Hero intro: the arch settles while the copy rises in. CSS only, so it runs before (and without) JavaScript. */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes hero-arch {
+  from {
+    transform: scale(0.9);
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   [data-hero="item"],
   [data-hero="card"] {
-    visibility: hidden;
+    animation: hero-rise 0.5s var(--ease-fluid) backwards;
+  }
+  [data-hero="item"]:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  [data-hero="item"]:nth-child(n + 3) {
+    animation-delay: 0.16s;
+  }
+  [data-hero="card"] {
+    animation-delay: 0.3s;
+  }
+  [data-hero="arch"] {
+    transform-origin: 50% 100%;
+    animation: hero-arch 0.6s var(--ease-fluid) backwards;
   }
 }
 

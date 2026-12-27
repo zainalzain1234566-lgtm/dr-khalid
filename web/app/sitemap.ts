@@ -7,9 +7,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
     { url: `${SITE_URL}/en`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/book`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/cases`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/reviews`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/certificates`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/privacy`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${SITE_URL}/en/privacy`, changeFrequency: "yearly", priority: 0.2 },
     ...SERVICE_PAGES.flatMap((s) => [
       { url: `${SITE_URL}/services/${s.slug}`, changeFrequency: "monthly" as const, priority: 0.8 },
       { url: `${SITE_URL}/en/services/${s.slug}`, changeFrequency: "monthly" as const, priority: 0.7 },

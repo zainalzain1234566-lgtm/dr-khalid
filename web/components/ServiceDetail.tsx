@@ -3,7 +3,7 @@ import Link from "next/link";
 import { allCases } from "@/lib/cases";
 import { doctorHref } from "@/lib/doctors";
 import { isAr, type Messages } from "@/lib/i18n";
-import { serviceJsonLd, jsonLdHtml } from "@/lib/schema";
+import { jsonLdHtml, procedureName, serviceJsonLd } from "@/lib/schema";
 import { SERVICE_PAGES, serviceItemIdx, type ServicePage } from "@/lib/services";
 import { SITE_URL, whatsappHref } from "@/lib/site";
 import BeforeAfterSlider from "./BeforeAfterSlider";
@@ -70,12 +70,14 @@ export default async function ServiceDetail({ t, page }: { t: Messages; page: Se
 
   const ld = serviceJsonLd({
     url: `${SITE_URL}${path}`,
+    lang,
     name: c.title,
+    procedure: procedureName(page, t, lang),
     description: c.description,
     faq: c.faq,
     crumbs: [
       { name: l.home, url: `${SITE_URL}${home}` },
-      { name: l.services, url: `${SITE_URL}${home === "/" ? "" : home}#services` },
+      { name: l.services, url: `${SITE_URL}${home}#services` },
       { name: service.t, url: `${SITE_URL}${path}` },
     ],
   });
@@ -88,7 +90,7 @@ export default async function ServiceDetail({ t, page }: { t: Messages; page: Se
         <nav aria-label={ar ? "مسار التنقل" : "Breadcrumb"} className="mx-auto flex max-w-[1200px] flex-wrap gap-2 px-5 py-3.5 text-sm text-ink-500 lg:px-8 lg:pt-2 lg:pb-5">
           <Link href={home}>{l.home}</Link>
           <span>{ar ? "←" : "→"}</span>
-          <a href={`${home === "/" ? "" : home}#services`}>{l.services}</a>
+          <a href={`${home}#services`}>{l.services}</a>
           <span>{ar ? "←" : "→"}</span>
           <span className="font-semibold text-ink-900">{service.t}</span>
         </nav>
@@ -180,6 +182,26 @@ export default async function ServiceDetail({ t, page }: { t: Messages; page: Se
                   </figure>
                 ))}
               </div>
+            </div>
+          </section>
+        )}
+
+        {c.sections && (
+          <section className="px-5 pb-10 lg:px-8 lg:pb-16">
+            <div className="mx-auto grid max-w-[1200px] gap-8 lg:grid-cols-2 lg:gap-14">
+              {c.sections.map((s) => (
+                <div key={s.h} className="flex flex-col gap-4">
+                  <h2 className="font-heading text-[22px] font-bold text-ink-900 lg:text-[28px]">{s.h}</h2>
+                  {s.p && <p className="leading-relaxed text-ink-700">{s.p}</p>}
+                  {s.items && (
+                    <ul className="flex list-disc flex-col gap-2 ps-5 leading-relaxed text-ink-700">
+                      {s.items.map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
             </div>
           </section>
         )}

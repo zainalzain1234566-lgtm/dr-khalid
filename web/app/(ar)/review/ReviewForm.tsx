@@ -157,6 +157,10 @@ export default function ReviewForm() {
           <span dir="ltr" className="self-end text-[13px] text-ink-500">{desc.length} / 2000</span>
         </div>
 
+        <p className="text-center text-[13px] leading-[1.6] text-ink-500">
+          يُنشر تقييمك بعد مراجعته. <Link href="/privacy" className="font-semibold underline">سياسة الخصوصية</Link>
+        </p>
+
         <button
           type="submit"
           disabled={busy}

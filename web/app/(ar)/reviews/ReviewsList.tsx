@@ -121,7 +121,6 @@ export default function ReviewsList({ reviews }: { reviews: Review[] }) {
                     <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3.5 text-[13px]">
                       <span className="rounded-sm bg-brand-100 px-2.5 py-[3px] font-semibold text-brand-700">{r.case}</span>
                       <span className="rounded-sm border border-line px-2.5 py-[3px] text-ink-700">مع {r.doctor}</span>
-                      <span className="ms-auto text-xs font-semibold text-[#2e7d5b]">✓ مراجعة موثقة</span>
                     </div>
                   </article>
                 );

@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { isUploaded } from "@/lib/site";
+import { uploadLoader } from "@/lib/uploadLoader";
+import { useUrlParam } from "@/lib/useUrlParam";
 import { useEffect, useRef, useState } from "react";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import TapLink from "@/components/motion/TapLink";
@@ -20,7 +22,7 @@ const pill = (on: boolean) =>
   `flex-none h-11 rounded-full border-[1.5px] px-4 font-semibold flex items-center gap-2 ${on ? "border-brand-500 bg-brand-500 text-white" : "border-line bg-surface text-ink-700"}`;
 const round = "flex size-11 flex-none items-center justify-center rounded-full border-[1.5px] font-heading text-lg font-semibold";
 
-const slider = (k: Case, aspect?: string, sizes?: string) => (
+const slider = (k: Case, aspect?: string, sizes?: string, eager?: boolean) => (
   <BeforeAfterSlider
     before={k.before}
     after={k.after}
@@ -31,12 +33,15 @@ const slider = (k: Case, aspect?: string, sizes?: string) => (
     afterAlt={fill(c.afterAlt, k.t)}
     aspect={aspect}
     sizes={sizes}
+    eager={eager}
   />
 );
 
 // Every service gets a chip (even with no cases yet), so service cards on the home page can deep-link here.
-export default function CasesGrid({ cases, initial }: { cases: Case[]; initial?: string }) {
-  const [chip, setChip] = useState(initial && services.includes(initial) ? initial : ALL);
+export default function CasesGrid({ cases }: { cases: Case[] }) {
+  const linked = useUrlParam("t");
+  const [picked, setPicked] = useState<string | null>(null);
+  const chip = picked ?? (linked && services.includes(linked) ? linked : ALL);
   const chips = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<number | null>(null);
   const [side, setSide] = useState(false);
@@ -48,10 +53,14 @@ export default function CasesGrid({ cases, initial }: { cases: Case[]; initial?:
   const m = open == null ? null : list[open];
   const go = (d: number) => setOpen((i) => (i == null ? i : (i + d + list.length) % list.length));
 
-  // Keep the URL shareable and scroll the active chip into view (the row scrolls sideways on mobile).
+  // Keep the URL shareable.
+  const setChip = (l: string) => {
+    setPicked(l);
+    window.history.replaceState(null, "", l === ALL ? "/cases" : `/cases?t=${encodeURIComponent(l)}`);
+  };
+
+  // Scroll the active chip into view (the row scrolls sideways on mobile).
   useEffect(() => {
-    const url = chip === ALL ? "/cases" : `/cases?t=${encodeURIComponent(chip)}`;
-    window.history.replaceState(null, "", url);
     chips.current?.querySelector("[aria-pressed=true]")?.scrollIntoView({ block: "nearest", inline: "center" });
   }, [chip]);
 
@@ -85,7 +94,7 @@ export default function CasesGrid({ cases, initial }: { cases: Case[]; initial?:
                   key={k.before}
                   className={`flex flex-col overflow-hidden rounded-[16px] bg-surface shadow-[0_2px_8px_rgba(221,100,97,0.06)] ${big ? "lg:col-span-2 lg:grid lg:grid-cols-[1.4fr_1fr] lg:rounded-[28px] lg:border-2 lg:border-brand-100" : ""}`}
                 >
-                  {slider(k, "aspect-[4/3]", big ? "(min-width: 1024px) 640px, 100vw" : "(min-width: 1024px) 384px, 100vw")}
+                  {slider(k, "aspect-[4/3]", big ? "(min-width: 1024px) 640px, 100vw" : "(min-width: 1024px) 384px, 100vw", i === 0)}
                   <button
                     onClick={() => { setSide(false); setOpen(i); }}
                     className={`flex flex-1 flex-col gap-3 text-right ${big ? "p-5 lg:justify-center lg:p-8" : "p-5"}`}
@@ -158,7 +167,7 @@ export default function CasesGrid({ cases, initial }: { cases: Case[]; initial?:
                         aria-label={`تكبير صورة ${l}`}
                         className="relative aspect-[3/4] cursor-zoom-in overflow-hidden rounded-[16px] bg-line"
                       >
-                        <Image src={src} unoptimized={isUploaded(src)} alt={fill(alt, m.t)} fill sizes="(min-width: 1024px) 330px, 50vw" className="object-cover" />
+                        <Image src={src} loader={isUploaded(src) ? uploadLoader : undefined} alt={fill(alt, m.t)} fill sizes="(min-width: 1024px) 330px, 50vw" className="object-cover" />
                         <span className="absolute top-3 right-3 rounded-full bg-white/92 px-3 py-1 text-[13px] font-semibold text-ink-900">{l}</span>
                       </button>
                     ))}

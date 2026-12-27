@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { isUploaded } from "@/lib/site";
+import { uploadLoader } from "@/lib/uploadLoader";
 import { animate, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { EASE } from "./motion/tokens";
@@ -16,6 +17,7 @@ type Props = {
   afterAlt: string;
   aspect?: string;
   sizes?: string;
+  eager?: boolean; // first photo on the page: load it straight away
 };
 
 const clamp = (v: number) => Math.max(0, Math.min(100, v));
@@ -24,7 +26,7 @@ const clamp = (v: number) => Math.max(0, Math.min(100, v));
  * Draggable before/after comparison (mouse, touch, keyboard).
  * Always laid out LTR — "before" on the left — so it behaves identically in RTL and LTR.
  */
-export default function BeforeAfterSlider({ before, after, label, beforeLabel, afterLabel, beforeAlt, afterAlt, aspect = "aspect-[4/5]", sizes = "(min-width: 1024px) 384px, 350px" }: Props) {
+export default function BeforeAfterSlider({ before, after, label, beforeLabel, afterLabel, beforeAlt, afterAlt, aspect = "aspect-[4/5]", sizes = "(min-width: 1024px) 384px, 350px", eager }: Props) {
   const [pos, setPos] = useState(50);
   const dragging = useRef(false);
   const touched = useRef(false);
@@ -105,7 +107,9 @@ export default function BeforeAfterSlider({ before, after, label, beforeLabel, a
         <>
           <Image
             src={after}
-            unoptimized={isUploaded(after)}
+            loader={isUploaded(after) ? uploadLoader : undefined}
+            loading={eager ? "eager" : "lazy"}
+            fetchPriority={eager ? "high" : undefined}
             alt={afterAlt}
             fill
             sizes={sizes}
@@ -114,7 +118,9 @@ export default function BeforeAfterSlider({ before, after, label, beforeLabel, a
           />
           <Image
             src={before}
-            unoptimized={isUploaded(before)}
+            loader={isUploaded(before) ? uploadLoader : undefined}
+            loading={eager ? "eager" : "lazy"}
+            fetchPriority={eager ? "high" : undefined}
             alt={beforeAlt}
             fill
             sizes={sizes}

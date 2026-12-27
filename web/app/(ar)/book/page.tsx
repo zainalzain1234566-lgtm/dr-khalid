@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import Image from "next/image";
 import Link from "next/link";
 import BookingForm from "./BookingForm";
 
-export const metadata: Metadata = { title: "احجز موعدك — عيادات الدكتور خالد العطار" };
+export const metadata: Metadata = pageMeta({
+  title: "احجز موعدك — عيادات الدكتور خالد العطار",
+  description: "احجز موعدك في عيادات الدكتور خالد العطار، الجنينة، البصرة. اختر الطبيب والحالة والموعد، ويُؤكَّد الحجز عبر واتساب.",
+  path: "/book",
+});
 
 export default function BookPage() {
   return (
