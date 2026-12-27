@@ -82,5 +82,14 @@ export async function deleteFiles(keys: string[]) {
   if (keys.length) await (await bucket()).delete(keys);
 }
 
+// Smaller copies of a case photo (made by app/files). Outside cases/, so listCaseFiles never sees them.
+export const variantPrefix = (key: string) => `variants/${key}/`;
+
+// Deletes photos together with their smaller copies.
+export async function deletePhotos(keys: string[]) {
+  const copies = await Promise.all(keys.map((k) => listFiles(variantPrefix(k))));
+  await deleteFiles([...keys, ...copies.flat().map((f) => f.key)]);
+}
+
 // Public URL for an uploaded photo. The version in the path busts caches when a photo is replaced.
 export const fileUrl = (f: StoredFile) => `/files/${f.version}/${f.key}`;

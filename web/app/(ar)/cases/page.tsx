@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -8,10 +9,13 @@ import { allCases } from "@/lib/cases";
 import { ar } from "@/lib/i18n";
 import CasesGrid from "./CasesGrid";
 
-export const metadata: Metadata = { title: "حالاتنا قبل وبعد | عيادات الدكتور خالد العطار", alternates: { canonical: "/cases" } };
+export const metadata: Metadata = pageMeta({
+  title: "حالاتنا قبل وبعد | عيادات الدكتور خالد العطار",
+  description: "صور قبل وبعد لحالات تقويم وزراعة الأسنان والحشوات التجميلية والتغليف، عولجت في عيادات الدكتور خالد العطار بالبصرة وبموافقة المرضى.",
+  path: "/cases",
+});
 
-export default async function CasesPage({ searchParams }: PageProps<"/cases">) {
-  const { t } = await searchParams;
+export default async function CasesPage() {
   const cases = await allCases(ar);
 
   return (
@@ -45,7 +49,7 @@ export default async function CasesPage({ searchParams }: PageProps<"/cases">) {
           </div>
         </section>
 
-        <CasesGrid cases={cases} initial={typeof t === "string" ? t : undefined} />
+        <CasesGrid cases={cases} />
 
         <section className="px-4 pb-12 lg:px-8 lg:pb-24">
           <div data-band className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-6 rounded-lg bg-brand-100 px-5 py-8 text-center lg:flex-row lg:px-14 lg:py-12 lg:text-right">

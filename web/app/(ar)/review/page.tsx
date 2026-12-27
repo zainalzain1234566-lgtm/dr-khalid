@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import Image from "next/image";
 import Link from "next/link";
 import ReviewForm from "./ReviewForm";
 
-export const metadata: Metadata = { title: "قيّم تجربتك — عيادات الدكتور خالد العطار", robots: { index: false } };
+export const metadata: Metadata = {
+  ...pageMeta({
+    title: "قيّم تجربتك — عيادات الدكتور خالد العطار",
+    description: "اكتب تقييمك لتجربتك في عيادات الدكتور خالد العطار، الجنينة، البصرة.",
+    path: "/review",
+  }),
+  robots: { index: false },
+};
 
 export default function ReviewPage() {
   return (

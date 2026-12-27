@@ -1,5 +1,6 @@
 import type { Messages } from "@/lib/i18n";
 import { doctorHref, doctorPageByImg } from "@/lib/doctors";
+import { SERVICE_PAGES, serviceItemIdx, type ServicePage } from "@/lib/services";
 import { INSTAGRAM_URL, MAPS_URL, SITE_URL } from "@/lib/site";
 
 // schema.org data for search engines and AI answer engines (Google, Bing/ChatGPT, Perplexity).
@@ -29,8 +30,11 @@ export const CLINIC_ID = `${SITE_URL}/#clinic`;
 export const SITE_NAME = "عيادات الدكتور خالد العطار لتقويم وزراعة الأسنان";
 const SITE_ALT_NAMES = ["عيادات الدكتور خالد العطار", "Dr. Khalid Al-Attar Clinics"];
 
+const XRAY_IDX = 7; // "3D & standard dental X-ray" in messages.services.items, no page of its own
+export const serviceUrl = (p: ServicePage, lang: "ar" | "en") => `${SITE_URL}${lang === "en" ? "/en" : ""}/services/${p.slug}`;
+export const procedureName = (p: ServicePage, t: Messages, lang: "ar" | "en") => p.procedure?.[lang] ?? t.services.items[serviceItemIdx(p, lang)].t;
+
 export function clinicJsonLd(t: Messages, lang: "ar" | "en") {
-  const pageUrl = lang === "ar" ? SITE_URL : `${SITE_URL}/en`;
   const doctors = [t.doctors.lead, ...t.doctors.team];
 
   return {
@@ -46,12 +50,12 @@ export function clinicJsonLd(t: Messages, lang: "ar" | "en") {
         publisher: { "@id": CLINIC_ID },
       },
       {
-        "@type": "Dentist",
+        "@type": ["Dentist", "MedicalClinic"], // availableService belongs to MedicalClinic
         "@id": CLINIC_ID,
         name: lang === "ar" ? `${t.header.clinicName} ${t.header.clinicTagline}` : `${t.header.clinicName}, ${t.header.clinicTagline}`,
         alternateName: ["عيادات الدكتور خالد العطار", "Dr. Khalid Al-Attar Clinics", "Dr. Khalid Al-Attar Dental Clinics"],
         description: t.meta.description,
-        url: pageUrl,
+        url: `${SITE_URL}/`,
         logo: `${SITE_URL}/logo.webp`,
         image: `${SITE_URL}/clinic/01.webp`,
         telephone: PHONE,
@@ -66,12 +70,14 @@ export function clinicJsonLd(t: Messages, lang: "ar" | "en") {
         hasMap: MAPS_URL,
         openingHoursSpecification: OPENING_HOURS,
         areaServed: { "@type": "City", name: lang === "ar" ? "البصرة" : "Basra" },
-        medicalSpecialty: "Dentistry",
-        availableService: t.services.items.map((s) => ({
-          "@type": "MedicalProcedure",
-          name: s.t,
-          description: s.d,
-        })),
+        medicalSpecialty: "https://schema.org/Dentistry",
+        availableService: [
+          ...SERVICE_PAGES.map((p) => {
+            const url = serviceUrl(p, lang);
+            return { "@type": "MedicalProcedure", "@id": `${url}#procedure`, name: procedureName(p, t, lang), url };
+          }),
+          { "@type": "ImagingTest", name: t.services.items[XRAY_IDX].t, description: t.services.items[XRAY_IDX].d },
+        ],
         employee: doctors.map((d) => ({ "@id": `${SITE_URL}/#${doctorSlug(d.img)}` })),
         sameAs: [INSTAGRAM_URL],
       },
@@ -101,7 +107,9 @@ export const jsonLdHtml = (data: unknown) => JSON.stringify(data).replace(/</g, 
 
 type ServiceLd = {
   url: string;
+  lang: "ar" | "en";
   name: string;
+  procedure: string;
   description: string;
   faq: { q: string; a: string }[];
   crumbs: { name: string; url: string }[];
@@ -118,12 +126,16 @@ export function serviceJsonLd(s: ServiceLd) {
         url: s.url,
         name: s.name,
         description: s.description,
+        inLanguage: s.lang,
         about: { "@id": `${s.url}#procedure` },
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        publisher: { "@id": CLINIC_ID },
       },
       {
         "@type": "MedicalProcedure",
         "@id": `${s.url}#procedure`,
-        name: s.name,
+        name: s.procedure,
+        url: s.url,
         description: s.description,
       },
       {

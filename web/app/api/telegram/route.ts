@@ -1,4 +1,4 @@
-import { deleteFiles, listCaseFiles, listFiles, readRecord, readText, writeCasePair, writeFile, writeRecord } from "@/lib/storage";
+import { deleteFiles, deletePhotos, listCaseFiles, listFiles, readRecord, readText, writeCasePair, writeFile, writeRecord } from "@/lib/storage";
 import { telegramAdmins } from "@/lib/site";
 import { revalidatePath } from "next/cache";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
@@ -282,7 +282,7 @@ export async function POST(req: Request) {
         revalidatePath("/", "layout");
       }
       // Old d:<idx> keyboards target the legacy pair only, never the treatment prefix.
-      await deleteFiles([`${prefix}before.webp`, `${prefix}after.webp`]);
+      await deletePhotos([`${prefix}before.webp`, `${prefix}after.webp`]);
       revalidatePath("/", "layout");
       await edit(`🗑 تم حذف الحالة المحددة — ${cases[+idx]}. الحالات الأخرى محفوظة.`);
     } else if (kind === "c" && validCase && parts.length === 2) {

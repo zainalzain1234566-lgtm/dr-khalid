@@ -261,6 +261,9 @@ export default function BookingForm() {
               <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={500} placeholder="مثلاً: ألم في الضرس الخلفي منذ يومين"
                 className="resize-y rounded-[12px] border-[1.5px] border-line bg-white px-4 py-3 text-base leading-[1.7] text-ink-900" />
             </label>
+            <p className="text-[13px] leading-[1.6] text-ink-500">
+              نستخدم بياناتك للتواصل معك بخصوص الموعد فقط. <Link href="/privacy" className="font-semibold underline">سياسة الخصوصية</Link>
+            </p>
             <button type="submit" disabled={busy} className={`${primary} hidden self-start lg:block`}>
               {busy ? "جارٍ الإرسال…" : "تأكيد طلب الحجز"}
             </button>
@@ -292,9 +295,10 @@ export default function BookingForm() {
             </b>
           </button>
           {step === 4 ? (
-            <button type="submit" form="book" disabled={busy} className={`${primary} flex-none px-[22px]`}>{busy ? "جارٍ الإرسال…" : "تأكيد الحجز"}</button>
+            // Separate keys: sharing one DOM node turned the "next" tap into a submit.
+            <button key="confirm" type="submit" form="book" disabled={busy} className={`${primary} flex-none px-[22px]`}>{busy ? "جارٍ الإرسال…" : "تأكيد الحجز"}</button>
           ) : (
-            <button type="button" onClick={() => go(step + 1)} disabled={cant} className={`${primary} flex-none px-[22px]`}>التالي ←</button>
+            <button key="next" type="button" onClick={() => go(step + 1)} disabled={cant} className={`${primary} flex-none px-[22px]`}>التالي ←</button>
           )}
         </div>
       </div>

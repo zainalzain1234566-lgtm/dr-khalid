@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import MotionProvider from "@/components/motion/MotionProvider";
 import { en as t } from "@/lib/i18n";
-import { fontVars } from "@/lib/fonts";
+import { fontVars } from "@/lib/fonts-en";
 import { SITE_NAME, clinicJsonLd, jsonLdHtml } from "@/lib/schema";
 import { SITE_URL, themeScript } from "@/lib/site";
 import "../globals.css";

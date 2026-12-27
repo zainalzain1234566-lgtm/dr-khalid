@@ -1,14 +1,14 @@
 import Image from "next/image";
 import { ar, type Messages } from "@/lib/i18n";
 import { phoneHref, whatsappHref } from "@/lib/site";
-import HeroIntro from "./motion/HeroMotion";
 import TapLink from "./motion/TapLink";
 import { CtaIcon, WhatsAppIcon } from "./ui";
 
 export default function Hero({ t = ar }: { t?: Messages }) {
   const h = t.hero;
   return (
-    <HeroIntro
+    <section
+      id="top"
       className="relative mx-auto flex max-w-[1264px] flex-col gap-[22px] px-5 pt-8 pb-24 lg:grid lg:grid-cols-[1fr_560px] lg:items-center lg:gap-12 lg:px-8 lg:pt-16 lg:pb-36"
     >
       {/* Logo-stroke watermark (4–6% opacity) */}
@@ -17,6 +17,7 @@ export default function Hero({ t = ar }: { t?: Messages }) {
         alt=""
         width={760}
         height={736}
+        sizes="200px"
         className="pointer-events-none absolute -top-10 -start-20 hidden w-[760px] max-w-none opacity-5 lg:block"
       />
       <Image
@@ -24,6 +25,7 @@ export default function Hero({ t = ar }: { t?: Messages }) {
         alt=""
         width={360}
         height={349}
+        sizes="200px"
         className="pointer-events-none absolute top-0 -end-10 w-[360px] max-w-none opacity-5 lg:hidden"
       />
 
@@ -108,7 +110,7 @@ export default function Hero({ t = ar }: { t?: Messages }) {
         </div>
       </div>
 
-      {/* Dr. Khalid breaking out of the arch. The photo is the LCP element, so it stays static. */}
+      {/* Dr. Khalid breaking out of the arch. The photo is the LCP element, so it is not animated. */}
       <div className="order-first flex flex-col items-center gap-4 lg:order-none">
       <div className="relative h-[400px] w-full lg:h-[610px]">
         <div data-hero="arch" className="absolute inset-x-4 bottom-0 h-[320px] rounded-[999px_999px_28px_28px] bg-brand-100 lg:inset-x-5 lg:h-[520px]" />
@@ -118,7 +120,8 @@ export default function Hero({ t = ar }: { t?: Messages }) {
             alt={h.doctorAlt}
             width={1229}
             height={1248}
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="(min-width: 1024px) 600px, 380px"
             className="absolute bottom-0 left-1/2 h-[380px] w-auto max-w-none -translate-x-1/2 lg:h-[600px]"
           />
@@ -132,6 +135,6 @@ export default function Hero({ t = ar }: { t?: Messages }) {
           </div>
         </div>
       </div>
-    </HeroIntro>
+    </section>
   );
 }

@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import MobileBar from "@/components/MobileBar";
 import TapLink from "@/components/motion/TapLink";
 import { WhatsAppIcon } from "@/components/ui";
-import { whatsappHref } from "@/lib/site";
+import { GOOGLE_REVIEW_URL, whatsappHref } from "@/lib/site";
 import { approvedReviews } from "@/lib/reviews";
 import ReviewsList from "./ReviewsList";
 
-export const metadata: Metadata = { title: "آراء المرضى — عيادات الدكتور خالد العطار", alternates: { canonical: "/reviews" } };
+export const metadata: Metadata = pageMeta({
+  title: "آراء المرضى — عيادات الدكتور خالد العطار",
+  description: "آراء مرضى عيادات الدكتور خالد العطار في الجنينة، البصرة، ويمكن تصفيتها حسب العلاج والطبيب.",
+  path: "/reviews",
+});
 
 const primary = "flex h-[52px] items-center justify-center rounded-full bg-brand-500 px-8 font-semibold text-white hover:bg-brand-600 hover:text-white";
 
@@ -73,6 +78,7 @@ export default async function ReviewsPage() {
             </div>
             <div className="flex w-full flex-col gap-3 lg:w-auto lg:flex-row">
               <TapLink href="/review" className={primary}>اكتب تقييمك</TapLink>
+              <TapLink href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener" className="flex h-[52px] items-center justify-center rounded-full bg-surface px-7 font-semibold text-brand-700 ring-1 ring-brand-500/25">قيّمنا على Google</TapLink>
               <TapLink
                 href={whatsappHref}
                 target="_blank"

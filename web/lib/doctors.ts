@@ -7,7 +7,8 @@
 import type { Faq } from "@/lib/services";
 
 type Copy = {
-  title: string; // <title> and H1
+  title: string; // H1
+  metaTitle: string; // <title>, short enough not to be cut off in results
   description: string; // meta description
   intro: string;
   focus: string[]; // what patients see this doctor for
@@ -28,8 +29,9 @@ export const DOCTOR_PAGES: DoctorPage[] = [
     slug: "dr-khalid-al-attar",
     img: "/doctors/v2/dr-khalid.webp",
     fullNames: { ar: "خالد جمال العطار", en: "Khalid Jamal Al-Attar" },
-    services: ["dental-fillings", "zirconia-crowns", "root-canal", "pediatric-dentistry"],
+    services: ["veneers", "dental-fillings", "zirconia-crowns", "root-canal", "pediatric-dentistry", "gbt-cleaning"],
     ar: {
+      metaTitle: "د. خالد العطار، طبيب أسنان في البصرة | حشوات وتغليف",
       title: "د. خالد جمال العطار، طبيب أسنان في البصرة للحشوات التجميلية وتغليف الأسنان",
       description: "د. خالد جمال العطار، طبيب أسنان ومؤسس عيادات الدكتور خالد العطار في الجنينة، البصرة، ومسؤول قسم الحشوات التجميلية وتغليف الأسنان وابتسامة المشاهير.",
       intro: "د. خالد جمال العطار طبيب أسنان (B.D.S) ومؤسس عيادات الدكتور خالد العطار في الجنينة بالبصرة، ويشرف على فريق العيادة. هو مسؤول قسم الحشوات وتغليفات الأسنان، ويتابع بنفسه حالات الحشوات التجميلية والضوئية وتيجان الزركون وابتسامة المشاهير، ويشرف على علاج الجذور وعلاج أسنان الأطفال.",
@@ -41,6 +43,7 @@ export const DOCTOR_PAGES: DoctorPage[] = [
       ],
     },
     en: {
+      metaTitle: "Dr. Khalid Al-Attar, Dentist in Basra | Fillings & Veneers",
       title: "Dr. Khalid Jamal Al-Attar, Dentist in Basra for Cosmetic Fillings and Veneers",
       description: "Dr. Khalid Jamal Al-Attar, dentist and founder of Dr. Khalid Al-Attar Clinics in Al-Jinaina, Basra, heads the clinic's fillings, veneers and smile makeover work.",
       intro: "Dr. Khalid Jamal Al-Attar is a dentist (B.D.S.) and the founder of Dr. Khalid Al-Attar Clinics in Al-Jinaina, Basra, where he leads the team. He heads the fillings and veneers department, treats cosmetic and composite fillings, zirconia crowns and smile makeovers himself, and supervises root canal treatment and children's dentistry.",
@@ -58,6 +61,7 @@ export const DOCTOR_PAGES: DoctorPage[] = [
     fullNames: { ar: "كرار عبد الهادي مجيد", en: "Karrar Abdulhadi Majeed" },
     services: ["orthodontics"],
     ar: {
+      metaTitle: "د. كرار عبد الهادي | تقويم الأسنان في البصرة",
       title: "د. كرار عبد الهادي، طبيب أسنان ومسؤول قسم تقويم الأسنان في البصرة",
       description: "د. كرار عبد الهادي، طبيب أسنان ومسؤول قسم تقويم الأسنان في عيادات الدكتور خالد العطار، الجنينة، البصرة: التقويم الثابت والتقويم الشفاف.",
       intro: "د. كرار عبد الهادي مجيد طبيب أسنان ومسؤول قسم تقويم الأسنان في عيادات الدكتور خالد العطار في الجنينة بالبصرة. يتابع حالات التقويم الثابت والتقويم الشفاف من الفحص والأشعة إلى تركيب المثبت، وأكمل الدورة المهنية الشاملة في تقويم الأسنان لمدة سنتين ودورات في التقويم الشفاف.",
@@ -69,6 +73,7 @@ export const DOCTOR_PAGES: DoctorPage[] = [
       ],
     },
     en: {
+      metaTitle: "Dr. Karrar Abdulhadi, Orthodontics Dentist in Basra",
       title: "Dr. Karrar Abdulhadi, Dentist and Head of Orthodontics in Basra",
       description: "Dr. Karrar Abdulhadi, dentist and head of orthodontics at Dr. Khalid Al-Attar Clinics, Al-Jinaina, Basra: fixed braces and clear aligners.",
       intro: "Dr. Karrar Abdulhadi Majeed is a dentist and the head of orthodontics at Dr. Khalid Al-Attar Clinics in Al-Jinaina, Basra. He treats fixed braces and clear aligner cases from the first exam and X-rays to the retainer, and has completed a two-year comprehensive orthodontics course and clear aligner training.",
@@ -86,6 +91,7 @@ export const DOCTOR_PAGES: DoctorPage[] = [
     fullNames: { ar: "علي محمد العبودي", en: "Ali Mohammed Al Oboodi" },
     services: ["dental-implants", "tooth-extraction"],
     ar: {
+      metaTitle: "د. علي العبودي | زراعة وقلع الأسنان في البصرة",
       title: "د. علي العبودي، طبيب أسنان ومسؤول قسمي زراعة الأسنان والقلع في البصرة",
       description: "د. علي العبودي، طبيب أسنان ومسؤول قسمي زراعة الأسنان والقلع في عيادات الدكتور خالد العطار، الجنينة، البصرة: زراعة سن واحد حتى زراعة الفك الكامل، وقلع الأسنان.",
       intro: "د. علي محمد العبودي طبيب أسنان ومسؤول قسمي زراعة الأسنان والقلع في عيادات الدكتور خالد العطار في الجنينة بالبصرة. يخطط للزراعة بأشعة ثلاثية الأبعاد داخل العيادة، من تعويض سن واحد إلى زراعة الفك الكامل، وتُصنع التيجان في مختبر العطار داخل العيادة.",
@@ -97,6 +103,7 @@ export const DOCTOR_PAGES: DoctorPage[] = [
       ],
     },
     en: {
+      metaTitle: "Dr. Ali Al-Aboudi, Implants & Extractions Dentist in Basra",
       title: "Dr. Ali Al-Aboudi, Dentist and Head of Dental Implants and Extractions in Basra",
       description: "Dr. Ali Al-Aboudi, dentist and head of dental implants and extractions at Dr. Khalid Al-Attar Clinics, Al-Jinaina, Basra: single-tooth to full-arch implants, and tooth extraction.",
       intro: "Dr. Ali Mohammed Al Oboodi (Ali Al-Aboudi) is a dentist and the head of dental implants and extractions at Dr. Khalid Al-Attar Clinics in Al-Jinaina, Basra. He plans every implant with 3D X-rays in the clinic, from replacing a single tooth to a full arch, and the crowns are made in the Al-Attar lab on site.",

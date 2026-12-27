@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { notFound } from "next/navigation";
 import ServiceDetail from "@/components/ServiceDetail";
 import { en } from "@/lib/i18n";
@@ -10,13 +11,8 @@ export const generateStaticParams = () => SERVICE_PAGES.map((s) => ({ slug: s.sl
 export async function generateMetadata({ params }: PageProps<"/en/services/[slug]">): Promise<Metadata> {
   const page = servicePageBySlug((await params).slug);
   if (!page) return {};
-  const title = `${page.en.title} | ${en.header.clinicName}`;
-  return {
-    title,
-    description: page.en.description,
-    alternates: { canonical: `/en/services/${page.slug}`, languages: { ar: `/services/${page.slug}`, en: `/en/services/${page.slug}` } },
-    openGraph: { title, description: page.en.description, locale: "en_US" },
-  };
+  const c = page.en;
+  return pageMeta({ lang: "en", title: c.metaTitle ?? `${c.title} | ${en.header.clinicName}`, description: c.description, path: `/services/${page.slug}`, bilingual: true });
 }
 
 export default async function Page({ params }: PageProps<"/en/services/[slug]">) {
